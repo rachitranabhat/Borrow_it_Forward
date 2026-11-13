@@ -1,0 +1,82 @@
+/* Design tokens. Every colour, size and space in the app comes from here.
+   Contrast ratios (WCAG 2.2) are listed in docs/DESIGN_SYSTEM.md and checked
+   by tests/contrast.test.ts. */
+
+:root {
+  /* Surfaces */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-sunk: #efeee9;
+  --line: #dddbd3;
+  --line-strong: #7b8086;
+
+  /* Text */
+  --ink: #1b1d1f;
+  --ink-2: #555b61;
+  --ink-on-accent: #ffffff;
+
+  /* Brand: one accent, used only for the primary action and current place */
+  --accent: #0b6b5a;
+  --accent-press: #085446;
+  --accent-soft: #e2f0ec;
+  --accent-ink: #085446;
+
+  /* Status tones: each pairs a tint with a text colour, and always an icon + words */
+  --good-bg: #e2f0ec;
+  --good-ink: #0a5c4d;
+  --wait-bg: #fbeed2;
+  --wait-ink: #6e4400;
+  --info-bg: #e3edf9;
+  --info-ink: #1c4a85;
+  --muted-bg: #ebeae5;
+  --muted-ink: #474c51;
+  --alert-bg: #fbe6e3;
+  --alert-ink: #9b1c14;
+
+  --danger: #b3261e;
+  --danger-press: #8e1d17;
+
+  /* Type: the system font, sized in rem so the reader's text-size setting is respected */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-caption: 0.8125rem; /* 13 */
+  --text-small: 0.9375rem; /* 15 */
+  --text-body: 1.0625rem; /* 17 */
+  --text-title: 1.25rem; /* 20 */
+  --text-large: 1.75rem; /* 28 */
+
+  /* Space: a 4-point scale */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-pill: 999px;
+
+  /* Touch: Apple HIG asks for 44 pt, Material for 48 dp; controls use the larger */
+  --tap: 48px;
+  --tabbar: 60px;
+
+  --shadow-sheet: 0 -8px 32px rgba(20, 22, 24, 0.14);
+  --shadow-raise: 0 1px 2px rgba(20, 22, 24, 0.06);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 140ms;
+  --slow: 240ms;
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --page-width: 560px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms;
+    --slow: 0ms;
+  }
+}
