@@ -117,15 +117,24 @@ function Tabs({ showChain }: { showChain: boolean }) {
   const actionCount = summary.data?.actionCount ?? 0;
 
   return (
-    <>
+    <div className="shell">
       <Outlet />
       <nav className="tabbar no-print" aria-label="Main">
+        <div className="tabbar-brand">
+          <div className="brand-mark brand-mark-sm" aria-hidden="true">
+            <Icon name="forward" size={20} />
+          </div>
+          <div>
+            <div className="tabbar-brand-title">Borrow It Forward</div>
+            <div className="caption">Algoma Brampton</div>
+          </div>
+        </div>
         <ul>
           {TABS.filter((tab) => showChain || tab.to !== "/forward").map((tab) => (
             <li key={tab.to}>
               <NavLink to={tab.to} end={tab.to === "/"} className="tab">
                 <Icon name={tab.icon} />
-                {tab.label}
+                <span>{tab.label}</span>
                 {tab.to === "/activity" && actionCount > 0 ? (
                   <span className="tab-badge">
                     {actionCount}
@@ -136,8 +145,15 @@ function Tabs({ showChain }: { showChain: boolean }) {
             </li>
           ))}
         </ul>
+        <div className="tabbar-foot">
+          <NavLink to="/how-it-works" className="tabbar-foot-link">
+            <Icon name="info" size={18} />
+            <span>How it works</span>
+          </NavLink>
+          <p className="caption">Sample prototype · No real items exchanged</p>
+        </div>
       </nav>
-    </>
+    </div>
   );
 }
 

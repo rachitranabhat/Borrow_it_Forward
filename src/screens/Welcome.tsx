@@ -21,50 +21,61 @@ export function Welcome() {
   const { suffix } = useNext();
   return (
     <div className="page welcome">
-      <div className="stack-l">
-        <div className="brand-mark">
-          <Icon name="arrow-right" size={34} />
+      <div className="welcome-grid">
+        <div className="welcome-hero">
+          <div className="row">
+            <div className="brand-mark" aria-hidden="true">
+              <Icon name="forward" size={32} />
+            </div>
+            <span className="campus-badge">Algoma University · Brampton</span>
+          </div>
+          <div className="stack">
+            <h1>Borrow It Forward</h1>
+            <p className="muted">
+              Borrow rarely used items from people on campus instead of buying them for one-time use—and share
+              something of your own to keep the pool going.
+            </p>
+          </div>
+          <div className="stack">
+            <ButtonLink to={`/sign-up${suffix}`} block>
+              Create an account
+            </ButtonLink>
+            <ButtonLink to={`/sign-in${suffix}`} variant="secondary" block>
+              I already have an account
+            </ButtonLink>
+            <p className="caption">Course prototype with sample data · No real items change hands.</p>
+          </div>
         </div>
-        <div className="stack">
-          <h1>Borrow It Forward</h1>
-          <p className="muted">
-            Borrow the things you only need once from people on campus, and lend the things you rarely use.
-          </p>
+
+        <div className="card welcome-steps-card">
+          <div className="stack">
+            <h2>Return the item, forward the favour</h2>
+            <p className="small muted">Three simple steps—no direct trades, no payments.</p>
+          </div>
+          <ol className="how-steps">
+            <li>
+              <span className="how-num">1</span>
+              <div>
+                <strong>List one item</strong>
+                <p className="muted small">Share something useful that mostly sits in a drawer or closet.</p>
+              </div>
+            </li>
+            <li>
+              <span className="how-num">2</span>
+              <div>
+                <strong>Borrow what you need</strong>
+                <p className="muted small">Request for a few days, meet on campus, use it, bring it back.</p>
+              </div>
+            </li>
+            <li>
+              <span className="how-num">3</span>
+              <div>
+                <strong>The favour moves forward</strong>
+                <p className="muted small">You never owe the lender directly. You help whoever needs your item next.</p>
+              </div>
+            </li>
+          </ol>
         </div>
-        <ol className="how-steps">
-          <li>
-            <span className="how-num">1</span>
-            <div>
-              <strong>List one item</strong>
-              <p className="muted small">Something useful that mostly sits in a drawer.</p>
-            </div>
-          </li>
-          <li>
-            <span className="how-num">2</span>
-            <div>
-              <strong>Borrow what you need</strong>
-              <p className="muted small">Ask the owner, meet on campus, use it, bring it back.</p>
-            </div>
-          </li>
-          <li>
-            <span className="how-num">3</span>
-            <div>
-              <strong>The favour moves forward</strong>
-              <p className="muted small">You don't repay the lender. You lend to whoever needs your item next.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-      <div className="stack">
-        <ButtonLink to={`/sign-up${suffix}`} block>
-          Create an account
-        </ButtonLink>
-        <ButtonLink to={`/sign-in${suffix}`} variant="secondary" block>
-          I already have an account
-        </ButtonLink>
-        <p className="caption" style={{ textAlign: "center" }}>
-          Course prototype with sample data. No real items change hands.
-        </p>
       </div>
     </div>
   );

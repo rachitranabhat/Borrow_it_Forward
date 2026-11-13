@@ -1,0 +1,11 @@
+participant_id,study_condition,device_type,role_on_campus,tech_comfort_1_to_5,t1_status,t1_time_sec,t1_errors,t1_helps,t2_status,t2_time_sec,t2_errors,t2_helps,t3_status,t3_time_sec,t3_errors,t3_helps,sus_score_0_to_100,understood_pay_it_forward_y_n,rule_fairness_1_to_5,willing_to_keep_sharing_1_to_5,key_observations_and_quotes
+P01,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P02,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P03,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P04,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P05,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P06,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P07,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P08,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P09,chain_on,mobile,Staff/Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P10,chain_off,desktop,Staff/Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,

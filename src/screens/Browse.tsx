@@ -7,7 +7,7 @@ import { api, errorMessage } from "../api.ts";
 import { Icon } from "../components/Icon.tsx";
 import { Button, Chips, EmptyState, ErrorState, ListSkeleton, Pill, Thumb } from "../components/ui.tsx";
 import { availabilityLook } from "../lib/format.ts";
-import { useScreen } from "../lib/hooks.ts";
+import { useMe, useScreen } from "../lib/hooks.ts";
 
 const CATEGORY_OPTIONS = [
   { value: "all" as const, label: "All" },
@@ -16,6 +16,7 @@ const CATEGORY_OPTIONS = [
 
 export function Browse() {
   useScreen("Browse");
+  const me = useMe();
   // The controls answer instantly from local state; the address bar follows.
   // Keeping the search in the address means Back restores exactly what was on
   // screen, and a reload shows the same results.
@@ -58,13 +59,28 @@ export function Browse() {
 
   return (
     <div className="page has-tabbar">
-      <div className="page-head">
-        <h1>Browse</h1>
-        <Link to="/scan" className="icon-btn">
-          <Icon name="qr" size={22} />
-          Scan tag
-        </Link>
+      <div className="stack">
+        <div className="page-head">
+          <h1>Browse</h1>
+          <Link to="/scan" className="icon-btn">
+            <Icon name="qr" size={22} />
+            Scan tag
+          </Link>
+        </div>
+        <p className="caption">Algoma Brampton · Return the item, forward the favour</p>
       </div>
+
+      {me.data && !me.data.canBorrow ? (
+        <div className="home-banner">
+          <div className="grow">
+            <strong>List one item to start borrowing</strong>
+            <p className="small muted">Share something you rarely use, then request any item on campus.</p>
+          </div>
+          <Link to="/my-items/new" className="btn btn-secondary home-banner-btn">
+            List an item
+          </Link>
+        </div>
+      ) : null}
 
       <div className="stack">
         <div className="search" role="search">

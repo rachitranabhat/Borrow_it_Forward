@@ -124,6 +124,7 @@ img {
 
 .page-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--s3);
@@ -1349,5 +1350,260 @@ dialog.sheet[open] {
   .card {
     border: 2px dashed #000;
     box-shadow: none;
+  }
+}
+
+/* ---------- Responsive: Mobile-only elements hidden by default ---------- */
+
+.tabbar-brand,
+.tabbar-foot {
+  display: none;
+}
+
+.campus-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px var(--s3);
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: var(--text-caption);
+  font-weight: 600;
+}
+
+.welcome-grid {
+  display: grid;
+  gap: var(--s6);
+}
+
+.welcome-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+.welcome-steps-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  padding: var(--s5);
+}
+
+.home-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4);
+  border-radius: var(--radius-l);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.home-banner-btn {
+  flex: none;
+}
+
+.brand-mark-sm {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  flex: none;
+}
+
+/* ---------- Desktop / PC Web UI (>= 860px) ---------- */
+
+@media (min-width: 860px) {
+  .shell {
+    padding-left: var(--sidebar);
+  }
+
+  .page {
+    max-width: var(--page-width-desktop);
+    padding: var(--s8) var(--s8) var(--s10);
+    gap: var(--s6);
+  }
+
+  .page.has-tabbar {
+    padding-bottom: var(--s10);
+  }
+
+  .page.has-footer {
+    padding-bottom: calc(104px + var(--s6));
+  }
+
+  /* Left sidebar navigation */
+  .tabbar {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    width: var(--sidebar);
+    border-top: 0;
+    border-right: 1px solid var(--line);
+    background: var(--surface);
+    padding: var(--s6) var(--s3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s5);
+  }
+
+  .tabbar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s3);
+    padding: 0 var(--s2);
+  }
+
+  .tabbar-brand-title {
+    font-weight: 700;
+    font-size: var(--text-body);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .tabbar ul {
+    flex-direction: column;
+    gap: var(--s1);
+    max-width: none;
+    margin: 0;
+  }
+
+  .tabbar li {
+    flex: none;
+  }
+
+  .tab {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--s3);
+    height: 48px;
+    padding: 0 var(--s3);
+    font-size: var(--text-small);
+    border-radius: var(--radius-m);
+    transition:
+      background-color var(--fast) var(--ease),
+      color var(--fast) var(--ease);
+  }
+
+  .tab:hover {
+    background: var(--surface-sunk);
+  }
+
+  .tab[aria-current="page"] {
+    background: var(--accent-soft);
+    color: var(--accent-ink);
+  }
+
+  .tab-badge {
+    position: static;
+    margin-left: auto;
+  }
+
+  .tabbar-foot {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s2);
+    padding: var(--s3) var(--s2) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .tabbar-foot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s2);
+    min-height: 44px;
+    color: var(--ink-2);
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-s);
+    padding: 0 var(--s1);
+  }
+
+  .tabbar-foot-link:hover {
+    color: var(--accent-ink);
+    background: var(--surface-sunk);
+  }
+
+  /* Browse & Activity: 2-column card grid on PC */
+  .list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s3);
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .list > li + li {
+    border-top: 0;
+  }
+
+  .list-row {
+    height: 100%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-raise);
+    transition:
+      border-color var(--fast) var(--ease),
+      box-shadow var(--fast) var(--ease),
+      transform var(--fast) var(--ease);
+  }
+
+  .list-row:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    box-shadow: 0 4px 14px rgba(20, 22, 24, 0.08);
+    transform: translateY(-1px);
+  }
+
+  /* Category chips wrap cleanly on PC instead of horizontal scroll */
+  .chips-scroll {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Topbar & footer bar aligned cleanly on desktop */
+  .topbar {
+    margin: calc(var(--s8) * -1) calc(var(--s8) * -1) 0;
+    padding: var(--s3) var(--s6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .footer-bar-inner {
+    max-width: var(--page-width-desktop);
+    padding: var(--s3) var(--s8);
+  }
+
+  /* Welcome & Auth pages: 2-column landing on Welcome, centered form on Sign in/up */
+  .page.welcome {
+    max-width: 920px;
+  }
+
+  .welcome-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: var(--s8);
+  }
+
+  .page:has(> form) {
+    max-width: 540px;
+  }
+
+  /* Toasts sit at bottom-right/center of content area without bottom tabbar offset */
+  .toasts {
+    bottom: var(--s5);
+  }
+
+  .shell ~ .toasts,
+  body:has(.shell) .toasts {
+    left: var(--sidebar);
   }
 }

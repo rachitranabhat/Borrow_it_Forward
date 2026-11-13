@@ -72,6 +72,8 @@
 
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --page-width: 560px;
+  --page-width-desktop: 980px;
+  --sidebar: 248px;
 }
 
 @media (prefers-reduced-motion: reduce) {
