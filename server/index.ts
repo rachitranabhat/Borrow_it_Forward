@@ -11,10 +11,15 @@ const stopSimulator = startSimulator(app.ctx);
 
 const server = app.express.listen(config.port, () => {
   const hasClient = existsSync(path.join(config.clientDir, "index.html"));
-  const lan = Object.values(networkInterfaces())
-    .flat()
-    .filter((n) => n && n.family === "IPv4" && !n.internal)
-    .map((n) => `http://${n!.address}:${config.port}`);
+  // Phones can't reach VPN, WSL/Hyper-V, VM or link-local (169.254.*) addresses, so don't list them.
+  // On Windows 10+ real ports are "Wi-Fi"/"Ethernet"; "Local Area Connection" is a VPN/TAP or Wi-Fi Direct adapter.
+  const virtual =
+    /vethernet|wsl|hyper-v|vpn|tap|tun|wireguard|tailscale|zerotier|vmware|virtualbox|docker|utun|local area connection/i;
+  const lan = Object.entries(networkInterfaces())
+    .filter(([name]) => !virtual.test(name))
+    .flatMap(([, nets]) => nets ?? [])
+    .filter((n) => n.family === "IPv4" && !n.internal && !n.address.startsWith("169.254."))
+    .map((n) => `http://${n.address}:${config.port}`);
 
   console.log("\n  Borrow It Forward — prototype with sample data\n");
   if (hasClient) {
