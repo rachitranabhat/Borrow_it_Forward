@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { networkInterfaces } from "node:os";
 import path from "node:path";
+import QRCode from "qrcode";
 import { createApp } from "./app.ts";
 import { loadConfig } from "./config.ts";
 import { startSimulator } from "./services/simulator.ts";
@@ -9,7 +10,7 @@ const config = loadConfig();
 const app = await createApp(config);
 const stopSimulator = startSimulator(app.ctx);
 
-const server = app.express.listen(config.port, () => {
+const server = app.express.listen(config.port, async () => {
   const hasClient = existsSync(path.join(config.clientDir, "index.html"));
   // Phones can't reach VPN, WSL/Hyper-V, VM or link-local (169.254.*) addresses, so don't list them.
   // On Windows 10+ real ports are "Wi-Fi"/"Ethernet"; "Local Area Connection" is a VPN/TAP or Wi-Fi Direct adapter.
@@ -24,7 +25,10 @@ const server = app.express.listen(config.port, () => {
   console.log("\n  Borrow It Forward — prototype with sample data\n");
   if (hasClient) {
     console.log(`  On this computer:   http://localhost:${config.port}`);
-    for (const url of lan) console.log(`  On the same Wi-Fi:  ${url}`);
+    for (const url of lan) {
+      console.log(`  On the same Wi-Fi:  ${url}   (scan with your phone's camera)`);
+      console.log(await QRCode.toString(url, { type: "terminal", small: true }));
+    }
   } else {
     console.log(`  API only on http://localhost:${config.port} (run "npm run dev" or "npm run build" for the app).`);
   }
