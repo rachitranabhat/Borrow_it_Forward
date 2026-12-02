@@ -37,6 +37,10 @@ export interface PersonProfile extends PersonSummary {
   lentCount: number;
   borrowedCount: number;
   returnedCount: number;
+  /** Titles of what they share now, so an owner can judge a cheap-for-expensive swap. */
+  listedTitles: string[];
+  /** Requests and loans they have open as a borrower right now. */
+  openBorrowCount: number;
   memberSince: string;
 }
 

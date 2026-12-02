@@ -21,29 +21,34 @@ Everything below is defined once in `src/styles/tokens.css` and used through
 
 Contrast ratios are computed by `tests/contrast.test.ts` and must pass for the build's tests to pass.
 
+The palette is a "cream, blue and green" set: cream `#f6f6c9`, sage `#bad1c2`, teal `#4fa095` and navy `#153462`, with lighter and darker steps of the same families where text needs contrast. Navy is the one action colour; teal belongs to the pay-it-forward chain.
+
 | Token | Value | Use | Contrast |
 | --- | --- | --- | --- |
-| `--bg` | `#f6f5f1` | Page background | |
+| `--bg` | `#f9f9dd` | Page background (cream) | |
 | `--surface` | `#ffffff` | Cards, lists, inputs | |
-| `--surface-sunk` | `#efeee9` | Thumbnails, segmented track | |
-| `--ink` | `#1b1d1f` | Text | 15.5:1 on bg, 16.9:1 on surface |
-| `--ink-2` | `#555b61` | Secondary text | 6.3:1 on bg, 6.9:1 on surface |
-| `--accent` | `#0b6b5a` | Primary button, selected chip, focus ring | white text on it 6.4:1; 5.9:1 against bg |
-| `--accent-ink` | `#085446` | Links, quiet buttons, current tab | 8.1:1 on bg |
-| `--line` | `#dddbd3` | Card borders, dividers (decorative) | |
-| `--line-strong` | `#7b8086` | Input and control borders | 3.7:1 on bg, 4.0:1 on surface (needs 3:1) |
+| `--surface-sunk` | `#f0f0cc` | Thumbnails, segmented track | |
+| `--ink` | `#0f1f3a` | Text (navy-black) | 15.4:1 on bg, 16.4:1 on surface |
+| `--ink-2` | `#46566a` | Secondary text | 7.0:1 on bg, 7.5:1 on surface |
+| `--accent` | `#153462` | Primary button, selected chip, focus ring (navy) | white text on it 12.4:1; 11.6:1 against bg |
+| `--accent-soft` | `#dde8e1` | Selected backgrounds (sage) | accent-ink on it 9.8:1 |
+| `--accent-ink` | `#153462` | Links, quiet buttons, current tab | 11.6:1 on bg |
+| `--accent-2` | `#4fa095` | Forward chain lines (teal; never text) | |
+| `--accent-2-ink` | `#17675b` | Text and icons in the chain | 5.5:1 on its tint, 6.3:1 on bg |
+| `--line` | `#dddcba` | Card borders, dividers (decorative) | |
+| `--line-strong` | `#5a7564` | Input and control borders (dark sage) | 4.7:1 on bg, 5.0:1 on surface (needs 3:1) |
 | `--danger` | `#b3261e` | Destructive buttons, errors, count badges | 6.5:1 on surface |
 
 Status tones (tint + text):
 
 | Tone | Text on tint | Meaning | Example |
 | --- | --- | --- | --- |
-| good | 6.8:1 | Fine, available | "Available" |
-| wait | 7.3:1 | Waiting on someone else | "Waiting for Daniel" |
-| info | 7.5:1 | In use | "On loan until Nov 14" |
-| muted | 7.2:1 | Finished or inactive | "Returned", "Paused" |
+| good | 5.5:1 (teal) | Fine, available | "Available" |
+| wait | 6.6:1 (olive) | Waiting on someone else | "Waiting for Daniel" |
+| info | 6.6:1 (blue) | In use | "On loan until Nov 14" |
+| muted | 7.1:1 | Finished or inactive | "Returned", "Paused" |
 | alert | 6.8:1 | Problem | "Overdue" |
-| action | 6.4:1 (white on accent) | Your turn | "Needs your reply" |
+| action | 12.4:1 (white on navy) | Your turn | "Needs your reply" |
 
 WCAG 2.2 AA asks for 4.5:1 for text and 3:1 for control boundaries and focus indicators.
 

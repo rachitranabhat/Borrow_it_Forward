@@ -115,19 +115,34 @@ export function simulatorTick(ctx: Ctx): number {
   );
   for (const loan of toConfirm) attempt(() => confirmReturn(ctx, loan.owner_id, loan.id, GOOD));
 
-  // 5. A newcomer's first listing gets its first request.
+  // 5. A newcomer's first listing gets a request (and a fresh one if declined or withdrawn).
   const firstListings = ctx.db.all<{ id: number; owner_id: number; max_days: number }>(
     // With a single MIN(), SQLite takes the other columns from that same row.
     `SELECT MIN(i.id) AS id, i.owner_id, i.max_days FROM items i
        JOIN users o ON o.id = i.owner_id
      WHERE o.is_sample = 0 AND i.status = 'listed' AND i.created_at <= ?
        AND NOT EXISTS (
-         SELECT 1 FROM loans l JOIN items i2 ON i2.id = l.item_id WHERE i2.owner_id = i.owner_id)
+         SELECT 1 FROM loans l JOIN items i2 ON i2.id = l.item_id
+         WHERE i2.owner_id = i.owner_id
+           AND (
+             l.status IN ('requested', 'approved', 'on_loan', 'return_pending', 'completed')
+             OR l.updated_at > ?
+           )
+       )
      GROUP BY i.owner_id ORDER BY id DESC`,
+    secondsAgo(reply * 2),
     secondsAgo(reply * 2),
   );
   for (const item of firstListings) {
-    const requester = pickSampleMember(ctx, item.id, [item.owner_id]);
+    const prior = ctx.db
+      .all<{ borrower_id: number }>(
+        "SELECT DISTINCT borrower_id FROM loans WHERE item_id = ?",
+        item.id,
+      )
+      .map((r) => r.borrower_id);
+    const requester =
+      pickSampleMember(ctx, item.id + prior.length, [item.owner_id, ...prior]) ??
+      pickSampleMember(ctx, item.id, [item.owner_id]);
     if (requester === null) continue;
     attempt(() =>
       requestLoan(ctx, requester, {

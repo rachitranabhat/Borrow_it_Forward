@@ -288,6 +288,20 @@ describe("items", () => {
     assert.equal(all.body.length, 1, "a bare % matches only titles containing %");
   });
 
+  test("search matches each word, in any order, ignoring plurals", async () => {
+    const owner = await newMember(server, "Remy");
+    await listItem(owner, "Compact luggage scale");
+    for (const words of ["luggage scales", "scale luggage", "LUGGAGE"]) {
+      const found = await owner.get(`/api/items?q=${encodeURIComponent(words)}`);
+      assert.ok(
+        found.body.some((item: { title: string }) => item.title === "Compact luggage scale"),
+        `"${words}" should find it`,
+      );
+    }
+    const miss = await owner.get(`/api/items?q=${encodeURIComponent("luggage drill")}`);
+    assert.ok(!miss.body.some((item: { title: string }) => item.title === "Compact luggage scale"));
+  });
+
   test("profiles never expose email addresses", async () => {
     const owner = await newMember(server, "Priv");
     const itemId = await listItem(owner, "Tripod");
@@ -337,6 +351,11 @@ describe("borrowing from request to return", () => {
     const ownerSummary = await owner.get("/api/me/summary");
     assert.equal(ownerSummary.body.lendingActionCount, 1);
     assert.equal(ownerSummary.body.unreadCount, 1);
+
+    // Before deciding, the owner sees what the borrower shares and what they already have out.
+    const asked = (await owner.get(`/api/loans/${loanId}`)).body.borrower;
+    assert.deepEqual(asked.listedTitles, ["Yoga mat"]);
+    assert.equal(asked.openBorrowCount, 1);
 
     // People outside the loan cannot see or act on it.
     assert.equal((await stranger.get(`/api/loans/${loanId}`)).status, 404);

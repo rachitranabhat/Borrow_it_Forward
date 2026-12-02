@@ -7,5 +7,5 @@ P05,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/
 P06,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
 P07,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
 P08,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
-P09,chain_on,mobile,Staff/Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
-P10,chain_off,desktop,Staff/Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P09,chain_on,mobile,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,
+P10,chain_off,desktop,Student,,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,Pass/Assist/Fail,0,0,0,0,Y/N,,,,

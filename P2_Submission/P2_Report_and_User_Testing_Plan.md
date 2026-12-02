@@ -40,18 +40,15 @@ Key engineering and design milestones from P1 to P2:
 
 ### 2.2 Eligibility & Screener Criteria
 Participants must meet all of the following criteria:
-1. Current **Algoma University (Brampton campus)** student, staff, or faculty member (18+ years old).
-2. Owns at least one rarely used household, study, travel, or hobby item they could theoretically lend, or has needed to buy/borrow a short-term item in the past 6 months.
+1. Current **Algoma University (Brampton campus) student** (18+ years old). *(We intentionally scoped out staff and faculty for this study to keep the 10-participant sample homogeneous and avoid demographic noise across different schedules and borrowing habits.)*
+2. Has needed an item for short-term/one-time use—or owned an unused item they could lend—within the **current or previous academic term (~4 months)**, ensuring recall is recent enough to reflect real campus needs.
 3. Comfortable using a smartphone or laptop web browser in English.
 4. Has **not** participated in building or pilot-testing the Borrow It Forward prototype.
 
-### 2.3 Target Demographics & Recruitment Plan
-- **Recruitment channels:** In-person intercepts in the Algoma University Brampton student lounge and library common areas, course/club group chats, and peer referrals across different programs (Computer Science, Business, Psychology, etc.) to avoid a purely technical sample.
-- **Target mix:**
-  - Role: ~8–9 undergraduate/graduate students, ~1–2 staff/faculty if available.
-  - Living situation: Mix of on-campus/nearby Brampton commuters and farther commuters (reflecting the profile area choices).
-  - Tech comfort: Mix of casual and frequent app users.
-- **Scheduling:** 20–30 minute individual in-person sessions booked in 35-minute slots (allowing 5 minutes between participants to reset the database via `/facilitator` and verify the `Alternate` study condition).
+### 2.3 Target Demographics & Session Scheduling
+- **Recruitment channels:** In-person intercepts in the Algoma University Brampton student lounge and library common areas, course/club group chats, and peer referrals across different student programs (Computer Science, Business, Psychology, etc.) to avoid a purely technical sample.
+- **Target mix:** 10–12 **undergraduate/graduate students** across varied years, programs, and commuting distances (on-campus/nearby Brampton vs. farther commuters).
+- **Scheduling & 20–30 Minute Session Justification:** Individual in-person sessions are booked in 30-minute slots based on our task time budget (~4 min briefing/consent/pre-test, ~10–12 min for the 3 think-aloud tasks with ~6 s simulator replies, and ~6–8 min for SUS + exit interview = ~20–24 min total, leaving a short buffer for database reset via `/facilitator`).
 
 ---
 
@@ -156,12 +153,12 @@ Participants rate each of the 10 standard SUS statements from **1 (Strongly disa
 
 ### 6.2 Short Exit Interview (3–5 minutes)
 1. **Model comprehension (P1 Question 1):** *In your own words, how does "Borrow It Forward" work—who do you owe when you borrow something?*
-2. **Rule fairness (P1 Question 2):** *How did you feel about having to list an item of your own before you could request one? Did it feel fair or like a barrier?*
-3. **Chain impact (P1 Question 3):**
-   - *(`chain_on`)*: *Did seeing the Forward chain change how you feel about sharing items on campus? Why or why not?*
-   - *(`chain_off`)*: *Would seeing how your item helped others onward make you more likely to keep sharing?*
-4. **Trust & safety:** *What information did you look at before approving someone's request, and was anything missing?*
-5. **Adoption & improvements:** *Would you use this on campus? What was the most frustrating or confusing part?*
+2. **Rule fairness (P1 Question 2):** *How did you feel about having to list an item of your own before you could request one? What felt fair or frustrating about it?*
+3. **Chain impact (P1 Question 3 — open-ended):**
+   - *(`chain_on`)*: *How did seeing the Forward chain affect your feelings about sharing items on campus?*
+   - *(`chain_off`)*: *How might seeing who else your item helped onward affect your willingness to share, if at all?*
+4. **Trust & safety:** *What information did you look at before approving someone's request, and what felt missing or uncertain?*
+5. **Adoption & friction (negatively framed to reduce agreement bias):** *What would stop you from actually using a platform like this on campus—or what felt annoying or untrustworthy enough that you wouldn't bother?*
 
 ---
 
@@ -173,7 +170,7 @@ Each session is logged in `Data_Collection_Sheet.csv` using the following struct
 | --- | --- | --- |
 | **Quantitative** | **Task Completion Rate** | `Pass` (completed independently), `Assist` (needed facilitator hint), `Fail` (abandoned/unable). |
 | **Quantitative** | **Time-on-Task (sec)** | Stopwatch from end of scenario prompt to final confirmation screen. |
-| **Quantitative** | **Error Count** | Wrong navigation paths, validation mistakes, or misinterpreting a status/button. |
+| **Quantitative** | **Error Count** | Counted only when a participant either (a) triggers a system/validation error, or (b) takes a wrong/dead-end path **and** verbalizes a mismatch in think-aloud (e.g., *"Wait, I thought that would request it"*). Intentional first-turn exploration (e.g., browsing categories out of curiosity while saying *"Let me see what's here"*) is **not** counted as an error. |
 | **Quantitative** | **Help Requests** | Number of times participant asks facilitator what to do. |
 | **Quantitative** | **SUS Score (0–100)** | Calculated per participant and averaged across all 10+ sessions. |
 | **Qualitative** | **Think-Aloud Quotes** | Verbatim pain points, expectations, and moments of confusion/delight. |

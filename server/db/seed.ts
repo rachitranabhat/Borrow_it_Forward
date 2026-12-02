@@ -165,10 +165,10 @@ const SAMPLE_MEMBERS: SeedPerson[] = [
         maxDays: 3,
       },
       {
-        title: "Hand mixer",
-        category: "kitchen",
-        description: "Five-speed hand mixer with two beaters. Great for a one-off birthday cake.",
-        spot: "Cafeteria seating area",
+        title: "Compact luggage scale",
+        category: "travel",
+        description: "Digital handheld scale up to 50 kg with a strap for suitcase handles.",
+        spot: "Student lounge",
         maxDays: 2,
       },
     ],
@@ -201,7 +201,7 @@ export function wipe(ctx: Ctx): void {
     ]) {
       ctx.db.exec(`DELETE FROM ${table}`);
     }
-    ctx.db.run("DELETE FROM settings WHERE key = 'last_chain_condition'");
+    ctx.db.run("DELETE FROM settings WHERE key IN ('last_chain_condition', 'simulator')");
   });
   deleteAllPhotos(ctx);
 }

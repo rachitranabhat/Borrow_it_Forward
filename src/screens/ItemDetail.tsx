@@ -173,8 +173,9 @@ function BorrowerFooter({ item, me, onRequest }: { item: Item; me: Me; onRequest
             <div className="grow">
               <strong>List one item of your own first</strong>
               <p className="small" style={{ marginTop: 4 }}>
-                Borrow It Forward works because everyone adds something to the pool. List one item and you can borrow
-                from anyone. You won't owe {item.owner.firstName} anything in return.
+                Borrow It Forward works because everyone adds something to the pool, so it doesn't run dry when people
+                only borrow. List one item and you can borrow from anyone. You won't owe {item.owner.firstName} anything
+                in return. Owners see what you share before they say yes.
               </p>
             </div>
           </div>

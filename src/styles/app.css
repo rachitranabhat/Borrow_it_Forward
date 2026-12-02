@@ -196,13 +196,14 @@ img {
   align-items: center;
   gap: 2px;
   min-height: 44px;
-  padding: 0 var(--s3) 0 var(--s1);
-  border: 0;
-  background: none;
+  padding: 0 var(--s3) 0 var(--s2);
+  /* Testing: 3 of 6 observed participants missed a text-only Back, so it now looks like a button. */
+  border: 1px solid var(--line);
+  background: var(--surface);
   color: var(--accent-ink);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: var(--radius-s);
+  border-radius: 999px;
 }
 
 /* Bottom action bar on pushed screens: the primary action sits in the thumb zone. */
@@ -707,14 +708,14 @@ img {
 
 .select {
   padding-right: 40px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23555b61' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2346566a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 14px center;
 }
 
 .input::placeholder,
 .textarea::placeholder {
-  color: #757b81;
+  color: #687384;
 }
 
 .input:focus-visible,
@@ -904,7 +905,7 @@ fieldset {
   background: var(--surface);
   color: var(--ink);
   font-weight: 650;
-  box-shadow: 0 1px 3px rgba(20, 22, 24, 0.14);
+  box-shadow: 0 1px 3px rgba(15, 31, 58, 0.14);
 }
 
 .count {
@@ -947,7 +948,7 @@ dialog.sheet {
 }
 
 dialog.sheet::backdrop {
-  background: rgba(20, 22, 24, 0.42);
+  background: rgba(15, 31, 58, 0.42);
 }
 
 dialog.sheet[open] {
@@ -1007,11 +1008,11 @@ dialog.sheet[open] {
   max-width: calc(var(--page-width) - var(--s8));
   padding: var(--s3) var(--s3) var(--s3) var(--s4);
   border-radius: var(--radius-m);
-  background: #23272b;
+  background: #0f1f3a;
   color: #fff;
   font-size: var(--text-small);
   font-weight: 500;
-  box-shadow: 0 8px 24px rgba(20, 22, 24, 0.24);
+  box-shadow: 0 8px 24px rgba(15, 31, 58, 0.24);
   animation: toast-in var(--slow) var(--ease);
 }
 
@@ -1073,7 +1074,7 @@ dialog.sheet[open] {
 
 .skeleton {
   border-radius: var(--radius-l);
-  background: linear-gradient(90deg, var(--surface-sunk) 25%, #e6e5df 37%, var(--surface-sunk) 63%);
+  background: linear-gradient(90deg, var(--surface-sunk) 25%, #e6e6c6 37%, var(--surface-sunk) 63%);
   background-size: 400% 100%;
   animation: shimmer 1.4s ease infinite;
   min-height: 76px;
@@ -1181,7 +1182,7 @@ dialog.sheet[open] {
 .chain .chain {
   margin-left: 19px;
   padding-left: var(--s4);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--accent-2);
 }
 
 .chain-link {
@@ -1198,8 +1199,8 @@ dialog.sheet[open] {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--accent-soft);
-  color: var(--accent-ink);
+  background: var(--accent-2-soft);
+  color: var(--accent-2-ink);
 }
 
 .chain-arrow {
@@ -1208,7 +1209,7 @@ dialog.sheet[open] {
   gap: var(--s2);
   margin-left: 8px;
   padding: 2px 0;
-  color: var(--accent-ink);
+  color: var(--accent-2-ink);
   font-size: var(--text-caption);
   font-weight: 600;
 }
@@ -1558,7 +1559,7 @@ dialog.sheet[open] {
   .list-row:hover {
     background: var(--surface);
     border-color: var(--line-strong);
-    box-shadow: 0 4px 14px rgba(20, 22, 24, 0.08);
+    box-shadow: 0 4px 14px rgba(15, 31, 58, 0.08);
     transform: translateY(-1px);
   }
 

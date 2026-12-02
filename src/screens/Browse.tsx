@@ -71,10 +71,12 @@ export function Browse() {
       </div>
 
       {me.data && !me.data.canBorrow ? (
-        <div className="home-banner">
+        // Testing: most observed participants skipped this and only met the rule on an item page, so it states the rule plainly.
+        <div className="home-banner" role="note">
+          <Icon name="info" size={22} />
           <div className="grow">
-            <strong>List one item to start borrowing</strong>
-            <p className="small muted">Share something you rarely use, then request any item on campus.</p>
+            <strong>To borrow, first list one item of your own</strong>
+            <p className="small muted">It takes about a minute. Anything you rarely use counts.</p>
           </div>
           <Link to="/my-items/new" className="btn btn-secondary home-banner-btn">
             List an item

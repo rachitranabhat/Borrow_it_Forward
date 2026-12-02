@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router";
 import { CONDITIONS, LIMITS, type ConditionId } from "../../shared/constants.ts";
-import type { CheckStage, Loan } from "../../shared/types.ts";
+import type { CheckStage, ConditionCheck, Loan } from "../../shared/types.ts";
 import { api, ApiError, errorMessage, photoUrl, type CheckInput, type LoanAction } from "../api.ts";
 import { Icon } from "../components/Icon.tsx";
 import { PhotoPicker } from "../components/PhotoPicker.tsx";
@@ -91,6 +91,7 @@ export function LoanDetail() {
   const other = lender ? data.borrower.firstName : data.owner.firstName;
   const busy = act.isPending;
   const run = (action: LoanAction, body?: unknown) => act.mutate({ action, body });
+  const pickupCheck = data.checks.find((check) => check.stage === "pickup");
 
   return (
     <div className="page has-footer">
@@ -250,6 +251,7 @@ export function LoanDetail() {
         title="Return item"
         intro={`Hand the ${data.item.title} back to ${other} at ${data.item.pickupSpot}.`}
         submitLabel="Mark as returned"
+        sameAs={pickupCheck}
         busy={busy}
         onSubmit={(check) => run("return", check)}
         onClose={() => setDialog(null)}
@@ -259,6 +261,7 @@ export function LoanDetail() {
         title="Confirm it's back"
         intro={`Check your ${data.item.title} now that ${other} has returned it.`}
         submitLabel="Confirm I have it back"
+        sameAs={pickupCheck}
         busy={busy}
         onSubmit={(check) => run("confirm-return", check)}
         onClose={() => setDialog(null)}
@@ -345,7 +348,14 @@ function BorrowerCard({ loan }: { loan: Loan }) {
         <ul className="stack small" style={{ listStyle: "none", margin: 0, padding: 0, gap: 6 }}>
           <li className="row" style={{ gap: 8 }}>
             <Icon name="box" size={18} />
-            {b.listedCount === 1 ? "Shares 1 item of their own" : `Shares ${b.listedCount} items of their own`}
+            {b.listedTitles.length > 0
+              ? `Shares: ${b.listedTitles.join(", ")}${b.listedCount > b.listedTitles.length ? ` and ${b.listedCount - b.listedTitles.length} more` : ""}`
+              : "Isn't sharing anything right now"}
+          </li>
+          <li className="row" style={{ gap: 8 }}>
+            <Icon name="clock" size={18} />
+            {/* This request is one of their open borrows, so leave it out of the count. */}
+            {b.openBorrowCount <= 1 ? "Not borrowing anything else right now" : `Also borrowing ${b.openBorrowCount - 1} other ${b.openBorrowCount - 1 === 1 ? "item" : "items"} right now`}
           </li>
           <li className="row" style={{ gap: 8 }}>
             <Icon name="check-circle" size={18} />
@@ -407,6 +417,7 @@ function CheckSheet({
   title,
   intro,
   submitLabel,
+  sameAs,
   busy,
   onSubmit,
   onClose,
@@ -415,6 +426,8 @@ function CheckSheet({
   title: string;
   intro: string;
   submitLabel: string;
+  /** The pick-up check, so an unchanged item can be confirmed in one tap (P05 found re-answering redundant). */
+  sameAs?: ConditionCheck;
   busy: boolean;
   onSubmit: (check: CheckInput) => void;
   onClose: () => void;
@@ -443,8 +456,22 @@ function CheckSheet({
     <Sheet open={open} title={title} onClose={onClose}>
       <form className="stack-l" onSubmit={submit} noValidate>
         <p className="muted">{intro}</p>
+        {sameAs && sameAs.condition !== "problem" ? (
+          <div className="stack">
+            <Button
+              variant="secondary"
+              block
+              busy={busy}
+              disabled={uploading}
+              onClick={() => onSubmit({ condition: sameAs.condition, note: "Same as at pick-up.", photoId: null })}
+            >
+              Same as at pick-up ({CONDITIONS.find((c) => c.id === sameAs.condition)?.label})
+            </Button>
+            <p className="caption">Or describe any change below.</p>
+          </div>
+        ) : null}
         <fieldset className="field">
-          <legend>How does it look?</legend>
+          <legend>{sameAs && sameAs.condition !== "problem" ? "Has anything changed?" : "How does it look?"}</legend>
           <div className="options">
             {CONDITIONS.map((option) => (
               <label key={option.id} className="option">

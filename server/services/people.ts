@@ -37,6 +37,13 @@ export function getProfile(ctx: Ctx, userId: number): PersonProfile {
     lentCount: row.lent_count,
     borrowedCount: row.borrowed_count,
     returnedCount: row.returned_count,
+    listedTitles: ctx.db
+      .all<{ title: string }>(
+        "SELECT title FROM items WHERE owner_id = ? AND status = 'listed' ORDER BY created_at LIMIT 5",
+        userId,
+      )
+      .map((item) => item.title),
+    openBorrowCount: openBorrowCount(ctx, userId),
     memberSince: row.created_at,
   };
 }

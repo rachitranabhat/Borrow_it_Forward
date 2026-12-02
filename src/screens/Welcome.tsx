@@ -101,6 +101,7 @@ export function SignIn() {
   const done = useAuthSuccess();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({});
 
   const signIn = useMutation({
@@ -147,13 +148,18 @@ export function SignIn() {
             <input
               {...props}
               className="input"
-              type="password"
+              type={showPassword ? "text" : "password"}
               autoComplete="current-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
           )}
         </Field>
+        {/* Testing: a participant looked for "show password" here and found none. */}
+        <label className="switch-row" style={{ marginTop: -12 }}>
+          <input type="checkbox" checked={showPassword} onChange={(e) => setShowPassword(e.target.checked)} />
+          Show password
+        </label>
         <Button type="submit" block busy={signIn.isPending}>
           {signIn.isPending ? "Signing in" : "Sign in"}
         </Button>

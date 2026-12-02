@@ -290,7 +290,7 @@ async function main(): Promise<void> {
 
     await page.getByRole("link", { name: /Bike pump/ }).click();
     await page.getByRole("heading", { name: /would like to borrow this/ }).waitFor();
-    check("the owner sees the borrower's sharing history before deciding", await page.getByText(/Shares \d+ items? of their own/).isVisible());
+    check("the owner sees the borrower's sharing history before deciding", await page.getByText(/^Shares: /).isVisible());
     await inspect(page, "15-incoming-request");
     await page.getByRole("button", { name: "Approve" }).click();
     await page.getByRole("heading", { name: /You approved/ }).waitFor();
@@ -392,14 +392,14 @@ async function main(): Promise<void> {
     const signIn = async (p: Page, email: string) => {
       await p.goto("/sign-in");
       await p.getByLabel("Campus email").fill(email);
-      await p.getByLabel("Password").fill(DEMO_PASSWORD);
+      await p.getByLabel("Password", { exact: true }).fill(DEMO_PASSWORD);
       await p.getByRole("button", { name: "Sign in" }).click();
       await p.getByRole("heading", { name: "Browse" }).waitFor();
     };
 
     await sam.page.goto("/sign-in");
     await sam.page.getByLabel("Campus email").fill("sam@algomau.ca");
-    await sam.page.getByLabel("Password").fill("wrong password");
+    await sam.page.getByLabel("Password", { exact: true }).fill("wrong password");
     await sam.page.getByRole("button", { name: "Sign in" }).click();
     await sam.page.getByText("That email and password don't match.").waitFor();
     check("a wrong password is refused without saying which part was wrong", true);

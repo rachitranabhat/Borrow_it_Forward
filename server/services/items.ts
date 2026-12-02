@@ -104,9 +104,15 @@ export function browseItems(
   }
   const q = filter.q?.trim();
   if (q) {
-    where.push("(i.title LIKE ? ESCAPE '\\' OR i.description LIKE ? ESCAPE '\\')");
-    const pattern = `%${escapeLike(q)}%`;
-    params.push(pattern, pattern);
+    // Testing: participants' wording often differed from item titles, so every
+    // word must match somewhere (title, description or category), in any order,
+    // and a plural "s" is ignored ("luggage scales" finds "Luggage scale").
+    for (const word of q.toLowerCase().split(/\s+/).slice(0, 6)) {
+      const stem = word.length > 3 && word.endsWith("s") ? word.slice(0, -1) : word;
+      where.push("(i.title LIKE ? ESCAPE '\\' OR i.description LIKE ? ESCAPE '\\' OR i.category LIKE ? ESCAPE '\\')");
+      const pattern = `%${escapeLike(stem)}%`;
+      params.push(pattern, pattern, pattern);
+    }
   }
   const rows = ctx.db.all<ItemRow>(
     `${ITEM_SELECT} WHERE ${where.join(" AND ")} ORDER BY i.created_at DESC, i.id DESC LIMIT 200`,

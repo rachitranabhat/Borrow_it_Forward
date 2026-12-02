@@ -3,33 +3,42 @@
    by tests/contrast.test.ts. */
 
 :root {
+  /* Palette: "cream, blue and green" (cream #f6f6c9, sage #bad1c2, teal #4fa095, navy #153462).
+     Lighter and darker steps of those four are used where text needs WCAG contrast. */
+
   /* Surfaces */
-  --bg: #f6f5f1;
+  --bg: #f9f9dd;
   --surface: #ffffff;
-  --surface-sunk: #efeee9;
-  --line: #dddbd3;
-  --line-strong: #7b8086;
+  --surface-sunk: #f0f0cc;
+  --line: #dddcba;
+  --line-strong: #5a7564;
 
   /* Text */
-  --ink: #1b1d1f;
-  --ink-2: #555b61;
+  --ink: #0f1f3a;
+  --ink-2: #46566a;
   --ink-on-accent: #ffffff;
 
-  /* Brand: one accent, used only for the primary action and current place */
-  --accent: #0b6b5a;
-  --accent-press: #085446;
-  --accent-soft: #e2f0ec;
-  --accent-ink: #085446;
+  /* Brand: navy, used only for the primary action and current place */
+  --accent: #153462;
+  --accent-press: #0e2547;
+  --accent-soft: #dde8e1;
+  --accent-ink: #153462;
+
+  /* Second accent: teal, for the pay-it-forward chain. Fills and lines only;
+     text in this family uses --accent-2-ink. */
+  --accent-2: #4fa095;
+  --accent-2-soft: #d8eee9;
+  --accent-2-ink: #17675b;
 
   /* Status tones: each pairs a tint with a text colour, and always an icon + words */
-  --good-bg: #e2f0ec;
-  --good-ink: #0a5c4d;
-  --wait-bg: #fbeed2;
-  --wait-ink: #6e4400;
-  --info-bg: #e3edf9;
-  --info-ink: #1c4a85;
-  --muted-bg: #ebeae5;
-  --muted-ink: #474c51;
+  --good-bg: #d8eee9;
+  --good-ink: #17675b;
+  --wait-bg: #f1efc2;
+  --wait-ink: #585516;
+  --info-bg: #e0e9f5;
+  --info-ink: #22508c;
+  --muted-bg: #ececd6;
+  --muted-ink: #47503f;
   --alert-bg: #fbe6e3;
   --alert-ink: #9b1c14;
 
@@ -63,8 +72,8 @@
   --tap: 48px;
   --tabbar: 60px;
 
-  --shadow-sheet: 0 -8px 32px rgba(20, 22, 24, 0.14);
-  --shadow-raise: 0 1px 2px rgba(20, 22, 24, 0.06);
+  --shadow-sheet: 0 -8px 32px rgba(15, 31, 58, 0.16);
+  --shadow-raise: 0 1px 2px rgba(15, 31, 58, 0.07);
 
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --fast: 140ms;

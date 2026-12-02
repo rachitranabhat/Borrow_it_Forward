@@ -59,7 +59,7 @@ describe("the sample community", () => {
     assert.equal(chain.onwardCount, 1);
   });
 
-  test("it can be switched off", async () => {
+  test("it can be switched off and reset turns it back on", async () => {
     const pin = { "x-facilitator-pin": PIN };
     const facilitator = new Client(server.url);
     await facilitator.post("/api/facilitator/settings", { simulator: false }, pin);
@@ -67,6 +67,34 @@ describe("the sample community", () => {
     await listItem(me, "Hammock");
     assert.equal(tick(), 0);
     assert.equal((await me.get("/api/loans?role=lender")).body.length, 0);
-    await facilitator.post("/api/facilitator/settings", { simulator: true }, pin);
+
+    const reset = await facilitator.post("/api/facilitator/reset", {}, pin);
+    assert.equal(reset.body.simulator, true);
+  });
+
+  test("a sample-owned luggage scale auto-approves for Task 1", async () => {
+    const me = await newMember(server, "Traveler");
+    await listItem(me, "Board game");
+    const scales = (await me.get("/api/items?q=Compact+luggage+scale")).body;
+    assert.equal(scales.length, 1);
+    const loanId = (await me.post("/api/loans", requestBody(scales[0].id))).body.id;
+    tick();
+    assert.equal((await me.get(`/api/loans/${loanId}`)).body.status, "approved");
+  });
+
+  test("declining an incoming request brings a fresh request from another sample member", async () => {
+    const me = await newMember(server, "Decliner");
+    await listItem(me, "Folding chair");
+    tick();
+    const first = (await me.get("/api/loans?role=lender")).body;
+    assert.equal(first.length, 1);
+    await me.post(`/api/loans/${first[0].id}/decline`, { reason: "Busy today" });
+
+    tick();
+    const second = (await me.get("/api/loans?role=lender")).body;
+    assert.equal(second.length, 2);
+    const newest = second.find((l: { status: string }) => l.status === "requested");
+    assert.ok(newest);
+    assert.notEqual(newest.borrower.id, first[0].borrower.id);
   });
 });
