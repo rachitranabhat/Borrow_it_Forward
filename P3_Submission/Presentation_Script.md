@@ -1,119 +1,114 @@
 # Borrow It Forward: Final Presentation Script
 
-**5 minutes total, including a 70-second live demo, then 5 minutes of questions.**
-Speakers are marked **A, B, C…** so any number of people can present. Give each person one or more blocks; one person can do it all.
+**Hard limit: 5:00.** This script runs **4:50**, leaving 10 seconds of buffer.
+Two roles: the **Presenter** speaks the whole time; the **Demonstrator** only drives the laptop during the demo.
 
-| Time | Block | Slide | Rubric point it covers |
+| Clock | Part | Slide | Words |
 |---|---|---|---|
-| 0:00–0:40 | 1. Problem and idea | Slide 1 | Problem and design journey |
-| 0:40–1:20 | 2. Prototype | Slide 2 | Problem and design journey |
-| 1:20–2:30 | 3. **Live demo** | (switch to app) | Prototype; delivery |
-| 2:30–3:05 | 4. How we tested | Slide 3 | Study and findings |
-| 3:05–4:20 | 5. Findings | Slide 4 | Study and findings (worth the most) |
-| 4:20–5:00 | 6. Limitations and next steps | Slide 5 | Reflection and recommendations |
+| 0:00–0:35 | Problem and idea | 1 | ~80 |
+| 0:35–1:05 | Prototype | 2 | ~70 |
+| 1:05–2:20 | **Live demo** (Demonstrator drives, Presenter narrates) | app | ~100 |
+| 2:20–2:50 | How we tested | 3 | ~70 |
+| 2:50–4:05 | Findings | 4 | ~160 |
+| 4:05–4:40 | Limitations and next steps | 5 | ~75 |
+| 4:40–4:50 | Close | 5 | ~10 |
 
-Spoken lines are plain text. *Italics are actions, not words to say.*
+Word counts assume about 140 words a minute, a comfortable presenting pace.
+
+*Italics are actions, not words.* Lines marked **[cut if late]** can be dropped to save about 5 seconds each.
 
 ---
 
-## Block 1: Problem and idea (Slide 1) · Speaker A · ~40 s
+## Slide 1: Problem and idea · 0:00–0:35
 
 Hi, we're Group 09, and this is **Borrow It Forward**.
 
-Students on our Brampton campus keep buying things they use once: a drill to hang a shelf, a luggage scale before a flight, a dolly for moving day. That costs money and creates clutter, while someone nearby already owns the same thing.
+*Point at the photo.* Students on our Brampton campus buy a drill, a luggage scale or a dolly for one job, then store it for years, while someone nearby already owns the same thing.
 
-Our idea: **return the item, forward the favour.** Before you can borrow, you list one item of your own. You never owe the person who lent to you. The item goes back to its owner, and the sharing moves forward.
+Our idea: **return the item, forward the favour.** To borrow, you first list one item of your own. You never owe the person who lent to you; you just keep sharing.
 
-*Point at the three boxes.* Our first sketch had three steps: browse, borrow with condition checks, and a Forward view showing who your item helped.
+*Point at 1, 2, 3.* Browse, borrow with condition checks, and see who your item helped.
 
----
+## Slide 2: Prototype · 0:35–1:05
 
-## Block 2: Prototype (Slide 2) · Speaker B · ~40 s
+We built a working web app for phones and laptops.
 
-We built that into a working web app for phones and laptops.
+*Point at the three screenshots.* The rule at the top of Browse, the item page that explains it, and the Forward chain showing how one shared item travels.
 
-*Point at the screenshots left to right.* Browse, with the rule shown at the top. The item page, which explains why you list first. And the Forward chain: your luggage scale helped Maya, and Maya's tent helped James.
+Three decisions matter most: the rule is **enforced by the server**, every pick-up and return has a **condition check**, and it's **campus-only**. Since P1 we added a desktop layout and sample members who reply automatically.
 
-Three design decisions matter most. The rule is **enforced by the server**, so nobody can skip it. Pick-up and return each have a **condition check**, to build trust between strangers. And it's **campus-only**, showing first names only.
+Let's see it live.
 
-*Point at P1, P2, P3.* It changed in three steps: the sketch in P1, a test plan and fixes for solo testing in P2, and for P3 a desktop layout plus a sample community that replies automatically, so one participant can test every flow alone.
+## Live demo · 1:05–2:20 (75 s)
 
-Let me show you.
+*Demonstrator switches to Window 1. Presenter keeps talking; pauses are fine.*
 
----
+| Time | Demonstrator does | Presenter says |
+|---|---|---|
+| 1:05 | Browse is on screen. Point at the banner. | "This is a brand-new student. The rule is the first thing they see." |
+| 1:12 | Click search, type `scale luggage`. | "Students search in their own words. Even backwards, it finds the item." |
+| 1:22 | Click **Compact luggage scale**. Scroll to the yellow box. | "Here's the rule and why it exists. There's no request button yet." |
+| 1:32 | Click **List an item to borrow**. Type `Bike pump`. Category **Other**. Pick-up spot **Main lobby**. Click **2 days**. Click **List item**. | "Listing takes about fifteen seconds, and it brings you straight back to the scale." |
+| 1:52 | Click **Request to borrow**, then **Send request**. | "Now they can ask. The owner is a sample member, so they reply in a few seconds." |
+| 2:00 | Wait for **"Liam said yes"**. | "And it's approved. Pick-up and return each get a quick condition check." |
+| 2:08 | Switch to Window 2 (Forward tab). | "And this is the payoff: your scale helped Maya, Maya's tent helped James." |
+| 2:18 | Switch back to the slides. | "Back to the slides." |
 
-## Block 3: Live demo · Speaker B (or C) · ~70 s
+**If anything goes wrong:** the Presenter says *"Here's what that looks like"* and moves straight to Slide 3. Don't troubleshoot.
 
-*Switch to the browser. It should already be signed in as a fresh account with nothing listed (see Demo setup below).*
+## Slide 3: How we tested · 2:20–2:50
 
-1. **Browse (10 s).** "This is a brand-new student. The banner tells them the rule straight away." *Type* `scale luggage` *in search.* "Even with the words in the wrong order, it finds the item."
-2. **Rule (10 s).** *Open* **Compact luggage scale**. "Here's the rule and the reason for it. There's no Request button yet."
-3. **List an item (20 s).** *Tap* **List an item to borrow**. *Type* `Bike pump`, *choose a category and pick-up spot, tap* **List item**. "It brings me straight back to the scale."
-4. **Request (15 s).** *Tap* **Request to borrow → Send request.** "A sample member owns this, so it approves in a few seconds." *Wait for "said yes".*
-5. **Forward (15 s).** *Switch to the second window, signed in as the demo account, on the* **Forward** *tab.* "And this is the payoff: where your sharing went, step by step."
+We tested with **ten Algoma Brampton students** who had needed or owned a short-term item in the last four months, in 20 to 30 minute think-aloud sessions.
 
-"Back to the slides." *Switch back.*
+*Point at the middle box.* Three tasks, with no instructions on how: find the rule and request a luggage scale; pick it up and return it; and approve someone else's request.
 
-**If anything breaks:** say "Here's what that looks like" and point at the slide 2 screenshots. Don't troubleshoot live.
+*Point at the right box.* We measured whether they finished alone, a SUS usability score, and an open interview, with the Forward chain on for some and off for others.
 
----
+## Slide 4: Findings · 2:50–4:05
 
-## Block 4: How we tested (Slide 3) · Speaker C · ~35 s
+*Point at the three numbers.* Usability was strong. The average SUS score was **91.5**, and all ten scored above 68, the usual average. **Seven of ten** found the rule fair, and **nine of ten** said they would list an item.
 
-We tested with **nine Algoma Brampton students** who had needed or owned a short-term item in the last four months. Each session was 20 to 30 minutes, in person, thinking aloud.
+*Point at the first row.* But two worries came up again and again. **Three of ten** said the rule can be gamed. In P05's words: "list a pencil and borrow a cordless drill."
 
-They did three tasks without being told how: find the rule and request a luggage scale; pick it up and return it with condition checks; and approve someone's request, then check their impact.
+*Point at the left screenshot.* So we changed the app. Before approving, the owner now sees exactly what the borrower shares and what else they're borrowing.
 
-We recorded whether they finished alone or needed help, plus errors and help requests. Afterwards they filled in the SUS usability questionnaire and answered open interview questions. We alternated the Forward chain on and off between sessions.
+*Point at the second row.* **Five of ten** feared damage or theft. P08 asked, "what if someone breaks my item." That's our next step: borrower ratings and required condition photos.
 
----
+*Point at the right screenshot.* One participant found the return check repeated the pick-up questions, so returning an unchanged item is now one tap.
 
-## Block 5: Findings (Slide 4) · Speaker D · ~75 s
+*Point at the grey line.* Watching six sessions, people missed the Back button, met the rule late, and searched with different words. We fixed all three, and you just saw two of them in the demo. **[cut if late]**
 
-*Point at the three numbers.* Usability was strong. The average SUS score was **90.6** out of 100; anything above 68 is above average, and all nine scored above it. **Six of nine** rated the list-first rule fair, and **eight of nine** said they would list an item for someone else.
+## Slide 5: Limitations and next steps · 4:05–4:40
 
-*Point at the first row.* But two worries came up again and again. **Three of nine** said the rule can be gamed. In P05's words: "list a pencil and borrow a cordless drill."
+We want to be honest about the limits. We tested **ten students on one campus**. Sample members reply in seconds, which real people won't. The items were fictional, and photos were optional.
 
-*Point at the left screenshot.* So we changed the app. Before approving, the owner now sees exactly what the borrower shares and what else they're borrowing. The owner decides if it's a fair swap.
+If we started again, we'd pilot earlier, remove bias from our interview questions sooner, and test on real phones from day one. **[cut if late]**
 
-*Point at the second row.* **Five of nine** feared damage or theft. P08 asked, "what if someone breaks my item." That one is bigger, so it's next: borrower ratings and required condition photos.
+We've already built **seven fixes from testing**. Next come ratings and required photos, then a **two-week live pilot** on campus.
 
-*Point at the right screenshot.* One participant found the return check repeated the pick-up questions, so returning an unchanged item is now **one tap**.
-
-Watching six sessions, we also saw people miss the Back button, find the rule only on an item page, and search with words that didn't match. We fixed all three; you saw two of them in the demo.
-
----
-
-## Block 6: Limitations and next steps (Slide 5) · Speaker E · ~40 s
-
-We want to be honest about what limits this.
-
-We tested **nine students on one campus**, so it may not hold for others. Our sample members reply in seconds, much faster than real people. The items were fictional, so nobody risked their own things. And photos were optional, with no email check.
-
-If we started over, we would pilot earlier to catch bugs in the simulator, remove bias from our interview questions sooner, and test on real phones from day one.
-
-So far we've built **seven fixes from testing**. Next come borrower ratings and required photos, then a **two-week live pilot** on campus with real items and real reply times.
+## Close · 4:40–4:50
 
 Thank you. We're happy to take questions.
 
 ---
 
-## Demo setup (do this 10 minutes before presenting)
+## Demo setup (Demonstrator, 10 minutes before)
 
 1. In the project folder, run `npm run demo`. Note the facilitator PIN it prints.
-2. Open `http://localhost:3000/facilitator`, enter the PIN, and click **Reset to sample data**. This restores the sample-owned **Compact luggage scale**, which approves automatically.
-3. **Window 1 (normal):** create a new account: any first name, any `@algomau.ca` email, a password and an area. Click through to **Browse**. Don't list anything.
-4. **Window 2 (private):** sign in as `priya@algomau.ca` (password in `docs/DEMO_GUIDE.md`; the terminal also prints it) and open **Forward**.
-5. Zoom both browsers to about 125% so the room can read them.
+2. Open `http://localhost:3000/facilitator`, enter the PIN, click **Reset to sample data**, then **Reset now**. This restores the Compact luggage scale, which approves automatically.
+3. **Window 1 (normal browser window):** go to `http://localhost:3000/sign-up` and create a fresh account: any first name, any `@algomau.ca` email, an 8+ character password, any area. Click **Start browsing**. Leave it on **Browse**. Don't list anything.
+4. **Window 2 (private window):** sign in as `priya@algomau.ca` (password in `docs/DEMO_GUIDE.md`), open the **Forward** tab, and leave it there.
+5. Zoom both windows to about 125%. Close other tabs and turn off notifications.
+6. Do one full timed run-through, then **reset again** (step 2) and redo steps 3–4, because a run-through uses up the scale.
 
-## Q&A prep
+## Q&A prep (Presenter answers; Demonstrator can jump in on app questions)
 
-| Likely question | Short answer | Who |
-|---|---|---|
-| Why make people list before borrowing? | Keeps the pool from running dry; 6 of 9 found it fair. | B |
-| Couldn't someone list something cheap? | Yes, 3 of 9 said so. Owners now see what the borrower shares and can decline. | D |
-| Is 9 people enough? | Enough to find usability problems, not to prove an effect. That's why we call chain ON vs. OFF a direction (4.5 vs. 4.2), not a result. | C |
-| What was simulated? | The sample members and their reply speed. Everything else, including the rule, loans and condition checks, really works. | B |
-| Why SUS? | Standard 10-question usability score with a known average (68), so we can compare. | C |
-| What would you build next and why? | Ratings and required photos, because 5 of 9 feared damage or theft. | E |
-| What changed because of testing? | Seven fixes: owner sees shares, one-tap return, rule on Browse, clearer Back, looser search, rule explained, show-password on sign-in. | D |
+| Likely question | Short answer |
+|---|---|
+| Why list before borrowing? | Keeps the pool from running dry; 7 of 10 found it fair. |
+| Couldn't someone list something cheap? | Yes, 3 of 10 said so. Owners now see what the borrower shares and can decline. |
+| Is 10 people enough? | Enough to find usability problems, not to prove an effect. That's why chain ON vs. OFF (4.4 vs. 4.2 out of 5, five people each) is a direction, not a result. |
+| What was simulated? | The sample members and how fast they reply. The rule, loans and condition checks really work. |
+| Why SUS? | A standard 10-question usability score with a known average of 68, so we can compare. |
+| What would you build next and why? | Ratings and required photos, because 5 of 10 feared, and 6 of 10 asked for borrower history or ratings damage or theft. |
+| What changed because of testing? | Seven fixes: owner sees what you share, one-tap return, rule on Browse, clearer Back, looser search, rule explained, show password on sign-in. |
