@@ -2,7 +2,16 @@ import type { CategoryId } from "../../shared/constants.ts";
 import { hashPassword, UNUSABLE_PASSWORD } from "../lib/password.ts";
 import { localDate, randomItemCode } from "../lib/util.ts";
 import type { Ctx } from "../services/context.ts";
-import { deleteAllPhotos } from "../services/photos.ts";
+import { existsSync, readFileSync } from "node:fs";
+import { deleteAllPhotos, savePhoto } from "../services/photos.ts";
+
+// Real photos of the sample items (Unsplash License; see seed-photos/CREDITS.md),
+// named after the item title, e.g. "Cordless drill" -> cordless-drill.jpg.
+const SEED_PHOTOS = new URL("./seed-photos/", import.meta.url);
+const seedPhoto = (title: string): Buffer | null => {
+  const file = new URL(`${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`, SEED_PHOTOS);
+  return existsSync(file) ? readFileSync(file) : null;
+};
 
 /**
  * Sample data. Everyone and everything here is fictional (P1: "sample data
@@ -253,6 +262,10 @@ export async function seed(ctx: Ctx): Promise<void> {
         stamp,
       );
       itemIds.set(item.title, lastId);
+      const photo = seedPhoto(item.title);
+      if (photo) {
+        ctx.db.run("UPDATE items SET photo_id = ? WHERE id = ?", savePhoto(ctx, userIds.get(owner)!, photo), lastId);
+      }
     };
 
     SAMPLE_MEMBERS.forEach((person, index) => {

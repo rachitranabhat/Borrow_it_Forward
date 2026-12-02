@@ -644,6 +644,16 @@ describe("photos", () => {
     });
     assert.equal((await other.get(`/api/photos/${photoId}`)).status, 200, "item photos are public to members");
   });
+
+  test("sample items get their real photo, and items without one keep the icon", async () => {
+    const viewer = await newMember(server, "Pic");
+    const items: { title: string; photoId: string | null }[] = (await viewer.get("/api/items")).body;
+    const drill = items.find((item) => item.title === "Cordless drill");
+    assert.ok(drill?.photoId, "the drill has a seeded photo");
+    const photo = await viewer.get(`/api/photos/${drill.photoId}`);
+    assert.equal(photo.status, 200);
+    assert.equal(items.find((item) => item.title === "Compact luggage scale")?.photoId, null);
+  });
 });
 
 describe("the pay-it-forward chain", () => {
