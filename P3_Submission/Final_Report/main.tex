@@ -1,0 +1,503 @@
+%% Borrow It Forward -- P3 Final Report (COSC 2596, Group 09)
+%% ACM Primary Article Template (acmart). Compile with pdfLaTeX + BibTeX (Overleaf: just press Recompile).
+\documentclass[sigconf,nonacm]{acmart}
+
+\usepackage{tabularx}
+\usepackage{enumitem}
+
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\begin{document}
+
+\title{Borrow It Forward: Designing and Evaluating a Pay-It-Forward System for Sharing Rarely Used Items on Campus}
+\subtitle{P3 Final Report, COSC 2596 Interaction Design and Testing, Group 09}
+
+\author{Tarang Rana}
+\affiliation{\institution{Algoma University}\city{Brampton}\state{Ontario}\country{Canada}}
+\author{Ankit Kharel}
+\affiliation{\institution{Algoma University}\city{Brampton}\state{Ontario}\country{Canada}}
+\author{Rachit Ranabhat}
+\affiliation{\institution{Algoma University}\city{Brampton}\state{Ontario}\country{Canada}}
+\author{Raish Mulmi}
+\affiliation{\institution{Algoma University}\city{Brampton}\state{Ontario}\country{Canada}}
+\author{Vidhi Vidhi}
+\affiliation{\institution{Algoma University}\city{Brampton}\state{Ontario}\country{Canada}}
+\renewcommand{\shortauthors}{Rana, Kharel, Ranabhat, Mulmi, and Vidhi}
+
+\begin{abstract}
+Students often buy a drill, a luggage scale or a moving dolly for one short job, while someone nearby already owns the same item and rarely uses it. We designed \emph{Borrow It Forward}, a campus-only web app built on a pay-it-forward rule: to borrow, you must first list one item of your own, but you never owe the person who lent to you. We built a working prototype (React, Express, SQLite) with server-enforced borrowing rules, condition checks at pick-up and return, and a \emph{Forward} view that shows how a shared item helped people onward. Ten Algoma University Brampton students completed three think-aloud tasks, the System Usability Scale (SUS) and a written exit questionnaire; for six sessions we also have facilitator observation notes. Usability was high (mean SUS 91.5, SD 8.6; 10 of 10 above the benchmark of 68). Seven of ten rated the list-first rule fair and nine of ten said they would list an item. However, three of ten said the rule can be gamed by listing something cheap, five of ten raised fears of damage or theft, and six of ten asked for borrower history or ratings. Observation showed participants missing the Back control, finding the rule late and searching with different words. We implemented seven evidence-based changes, have not yet re-tested them, and propose trust features (ratings, required condition photos) and a live campus pilot as the next iteration.
+\end{abstract}
+
+\keywords{sharing economy, pay it forward, generalized reciprocity, peer-to-peer lending, usability testing, think-aloud, System Usability Scale}
+
+\maketitle
+
+%% ------------------------------------------------------------------
+\section{Introduction}
+
+\subsection{Problem and who experiences it}
+Many useful objects are needed only briefly: a drill for twenty minutes, a luggage scale before one flight, a moving dolly for a day. Students on a commuter campus are a clear case. They have small rooms, tight budgets, and frequent one-off needs (moving, travelling home, assembling furniture), so they often buy an item for one use and then store it for years. Meanwhile, a classmate a few minutes away may own exactly that item. The problem is not that borrowing is impossible; it is that there is no simple, trusted way to find and borrow rarely used items nearby. Our P1 user problem statement captured this:
+
+\begin{quote}\itshape
+I am a person who occasionally needs an item I do not own, trying to use it temporarily instead of buying it, but I often end up purchasing it because there is no simple way to access rarely used items nearby, which makes me feel frustrated and wasteful.
+\end{quote}
+
+\subsection{Why we chose this topic}
+The course theme was \emph{pay it forward}. We wanted to apply it to a concrete, everyday problem rather than treat kindness as an abstract idea. Direct swapping only works when two people each want what the other has; a pay-it-forward pool removes that need, because everyone contributes and help keeps moving even if the same two people never trade. The topic also raised real interaction-design questions (why must I list first, what do I need to know before lending, what happens at hand-over) and could be built and tested by a five-person team in one term.
+
+\subsection{User needs}
+From P1 we identified five needs: (N1) find a nearby item quickly; (N2) understand what is expected of me without reading a manual; (N3) trust that a borrower will return my item in the same condition; (N4) keep my personal details private; and (N5) feel that sharing is worthwhile.
+
+\subsection{Objectives and evaluation questions}
+Our objective was to build and evaluate a working prototype of the core borrowing loop: list, find, request, approve, pick up, return, and see your impact. The P1 guiding question was: \emph{How can a pay-it-forward interaction model encourage people to share rarely used possessions while keeping borrowing simple, fair, and easy to understand?} We evaluated four questions:
+\begin{enumerate}[leftmargin=*,label=\textbf{EQ\arabic*}]
+  \item Can students complete the core tasks (borrow, pick up and return, respond to a request) independently, and how usable is the app?
+  \item Do users understand that they contribute to the community rather than repay a specific person?
+  \item Does the ``list before you borrow'' rule feel fair, or like a barrier?
+  \item Does seeing a visible chain of how a contribution helped others make people more willing to keep sharing? (exploratory)
+\end{enumerate}
+
+%% ------------------------------------------------------------------
+\section{Motivation and Design Development}
+
+\subsection{Related work and what it implied}
+Item sharing already exists as tool libraries and ``libraries of things'' (which need a physical space and staff), gifting groups (which transfer ownership rather than lend) and rental sites (which charge money). Research on sharing systems shaped three design commitments. Lamberton and Rose~\cite{lamberton2012ours} found that willingness to join a sharing system depends on perceived costs and on the risk that an item will not be available; we therefore made availability, borrowing length and pick-up spot visible on every item. Hamari et al.~\cite{hamari2016sharing} found that positive attitudes toward sharing do not always become participation, so we kept the first contribution as light as possible (one listing, about a minute). Gray et al.~\cite{gray2014payingforward} found that greed is passed on more reliably than generosity; a pay-it-forward chain does not sustain itself, so the interface must support it, which motivated an explicit rule and a visible impact view.
+
+\subsection{Ideas we explored and rejected}
+Before settling on the topic we explored three other pay-it-forward ideas: reducing elevator waits (needed live data we could not access), a platform for very small favours (allowed requests and safety were hard to define), and giving items away before discarding them (a one-time transfer, not an ongoing cycle). These pointed us to rarely used possessions, which combine unnecessary buying, idle objects and the need for short-term access.
+
+\subsection{Choosing the borrowing rule}
+We compared three rules. \emph{Lend before you borrow} was rejected as unfair, since eligibility would depend on whether anyone happened to want your item. \emph{Points or credits} was rejected because it turns sharing back into a trade. \emph{List before you borrow} (at least one active listing to make a request, with no debt to the lender) was chosen as the simplest fair rule. In P1 we flagged an open risk, \emph{value mismatch}: someone could list something cheap and borrow something expensive. We planned owner approval and visible lending history as mitigations. As Section~5 shows, participants independently raised exactly this risk.
+
+\subsection{From initial sketch to prototype}
+Our initial concept, sketched in P1, was a three-step flow: (1) browse, and meet the ``list one item first'' rule; (2) request, get approval, and hand the item over with a condition check; (3) see a chain showing where your favour went (``your luggage scale helped Maya, Maya's tent helped James''). Requirements from P1 constrained the design: campus-only accounts (N4), first name and general area only on profiles (N4), condition notes and optional photos at both hand-overs (N3), plain language and large tap targets, and exclusion of high-value, dangerous or personal items.
+
+\IfFileExists{figures/sketch.png}{%
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=\linewidth]{figures/sketch}
+  \caption{Initial P1 sketch of the three-step concept: browse and meet the rule, borrow with condition checks, see your forward chain.}
+  \Description{Hand-drawn three-panel sketch of the app flow.}
+  \label{fig:sketch}
+\end{figure}}{}
+
+The concept changed in four ways between P1 and testing. (a) Instead of a clickable mock-up we built a working app, because the rule, loan states and condition checks had to behave realistically for participants to judge fairness. (b) When a newcomer without a listing opens an item, the request button is replaced by an explanation and a ``List an item to borrow'' button, and after listing they return to the item they wanted; this keeps the rule in context instead of on a separate screen. (c) Because a new platform has no community, we added seven fictional sample members and sixteen items that respond automatically, so a participant can complete every task alone. (d) We added a desktop layout and a cap of three open borrows.
+
+%% ------------------------------------------------------------------
+\section{System Overview}
+
+\subsection{How it works}
+\emph{Borrow It Forward} runs in any phone or laptop browser. New users sign up with an \texttt{@algomau.ca} email, a first name and a general area, and see a three-step ``How it works'' explainer. The main tabs are Browse, Activity, My items, Forward and Profile (Figure~\ref{fig:browse}).
+
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Browse and search}: keyword search, eight category chips and an ``available now'' filter.
+  \item \textbf{List-first rule}: enforced by the server. Without an active listing, the item page explains the rule and offers to list (Figure~\ref{fig:rule}).
+  \item \textbf{Loan lifecycle}: requested $\rightarrow$ approved $\rightarrow$ on loan $\rightarrow$ returned $\rightarrow$ completed (or declined or cancelled), with a cap of three open borrows and a per-item maximum of one to seven days.
+  \item \textbf{Owner decision}: the owner sees a card about the borrower (Figure~\ref{fig:owner}) before approving or declining.
+  \item \textbf{Condition checks}: at pick-up and return, each side rates condition (Looks good, Some wear, There's a problem) and can add a note and optional photo (Figure~\ref{fig:return}).
+  \item \textbf{Forward view}: shows how your shared item helped someone and how they helped others onward (Figure~\ref{fig:forward}).
+  \item \textbf{Facilitator panel}: a PIN-protected page to reset sample data between sessions and set the Forward view to Always, Never or Alternate for the chain ON/OFF comparison.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/browse}
+  \caption{Browse. The rule banner at the top (``To borrow, first list one item of your own'') was added after testing; the search, category chips and item cards were present during testing.}
+  \Description{Browse screen with a rule banner, search box, category chips and a grid of item cards with photos and availability badges.}
+  \label{fig:browse}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/rule}
+  \caption{Item page for a user who has not listed anything yet. The request button is replaced by ``List an item to borrow''. The explanation of why the rule exists was expanded after testing.}
+  \Description{Item detail for Compact luggage scale with a yellow box titled List one item of your own first and a large List an item to borrow button.}
+  \label{fig:rule}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/forward}
+  \caption{Forward view (chain ON condition), showing a shared luggage scale helping Maya, who then helped James, who helped two others.}
+  \Description{Forward screen with counts of people helped and a vertical chain of items passed from person to person.}
+  \label{fig:forward}
+\end{figure}
+
+\subsection{How it was built}
+The front end uses React 19, TypeScript, Vite, React Router and TanStack Query, with custom CSS design tokens and a mobile bottom-tab layout that becomes a sidebar on wide screens. The back end uses Node.js, Express, Zod validation and SQLite with eight tables. Passwords are hashed with salted scrypt; sessions use HTTP-only cookies; database constraints and triggers prevent double-booking and illegal state changes. Accessibility targets WCAG 2.2 AA~\cite{w3c2023wcag}: colour contrast is checked automatically, status is never shown by colour alone, and touch targets are at least 48\,px. The build is verified by 38 unit and API tests and a 118-check automated browser walkthrough, including 320\,px width and 200\% text size. Sample item photos are from Unsplash~\cite{unsplash}.
+
+\subsection{What was functional, simulated, or facilitated}
+\emph{Functional}: accounts, search, listing, the list-first rule, requests, approval, condition checks, the loan lifecycle, notifications and the Forward view all ran on a real server and database. \emph{Simulated}: the other community members. When a participant requested an item, a sample member approved it after a few seconds; after the participant listed an item, a sample member requested it and later returned it automatically. Real people would respond in hours, not seconds. The Forward chain was pre-seeded with sample history. \emph{Facilitator involvement}: a team member reset the data before each session, set the chain condition, read the task scenarios and took notes. No real items, money or contact details were exchanged.
+
+%% ------------------------------------------------------------------
+\section{Methodology}
+
+\subsection{What we tested and why}
+We tested whether students could complete the core borrowing loop without help (EQ1), whether they understood and accepted the pay-it-forward model (EQ2, EQ3), and, as an early signal only, whether the Forward view affected willingness to share (EQ4). We used think-aloud sessions because the rule's fairness and comprehension are best understood from what people say while meeting it, and the SUS~\cite{brooke1996sus} because it is standard, short and has a known benchmark~\cite{bangor2008sus,sauro2011sus}.
+
+\subsection{Participants}
+Eligibility (revised in P2 after instructor feedback): (1) current Algoma University Brampton \emph{student}, 18 or older; (2) needed a short-term item, or owned an idle item they could lend, in the current or previous term (about four months); (3) comfortable using a web browser in English; (4) not involved in building or piloting the prototype. Staff and faculty were excluded to keep a ten-person sample homogeneous. Ten students took part (P01 to P10) between November 18 and December 2, 2026, recruited by convenience sampling on campus. We did not record program, year or device per participant, which limits what we can say about sample variety (Section~7).
+
+\subsection{Setting and prototype version}
+Sessions were in person on campus, one participant at a time, about 20 to 30 minutes each. All participants used the same prototype build (the version described in Section~3 \emph{before} the post-test changes), served locally with \texttt{npm run demo}. Before each session the facilitator reset the sample data. The Forward view was assigned by alternation: even-numbered participants (P02, P04, P06, P08, P10) saw it (chain ON), odd-numbered participants did not (chain OFF).
+
+\subsection{Tasks and success criteria}
+Participants started on the Welcome screen. Each scenario was read aloud without naming any button or explaining the rule (full wording in Appendix~\ref{app:script}).
+
+\begin{table}[h]
+  \caption{Task scenarios and success criteria.}
+  \label{tab:tasks}
+  \small
+  \begin{tabularx}{\linewidth}{@{}p{0.9cm}X@{}}
+    \toprule
+    Task & Scenario (summary) and success criteria \\
+    \midrule
+    T1 & \emph{You need to weigh your suitcase before a trip but do not own a luggage scale; create an account and borrow one for today.} Success: creates an account; finds a suitable item and recognises they must list first; lists an item and submits a request. Target $\le$ 4 min. \\
+    T2 & \emph{The owner approved; you met, used the item and returned it. Update the app.} Success: confirms pick-up with a condition rating; marks it returned with a rating; reaches the completed state. Target $\le$ 2.5 min. \\
+    T3 & \emph{Someone asked to borrow the item you listed. Respond, finish the hand-back, then check how your sharing fits into the community.} Success: opens and approves the request; confirms ``I have it back''; opens Forward (chain ON) or Profile (chain OFF). Target $\le$ 3 min. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Procedure and facilitator rules}
+Each session followed the same sequence: (1) welcome script and blank consent form (Appendix~\ref{app:consent}); (2) three background questions; (3) T1 to T3 with think-aloud; (4) SUS and written exit questions on an online form, entered under the participant ID. Facilitator rules: ask the participant to think aloud; never point at buttons, name labels or explain the rule; if the participant is stuck, wait 10 to 15 seconds and give only a neutral prompt (``What would you try next if I weren't here?''); intervene only if they give up, and record the intervention as an assist. Participants used made-up emails and passwords.
+
+\subsection{Measures}
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Task completion}: from the facilitator notes, each task was classed as \emph{independent} (no facilitator input), \emph{assisted} (facilitator gave a hint, reminder or instruction) or \emph{not completed}.
+  \item \textbf{Usability}: SUS, ten items rated 1 to 5, scored with the standard method (odd items minus 1, 5 minus even items, sum $\times$ 2.5) to give 0 to 100~\cite{brooke1996sus}.
+  \item \textbf{Rule fairness} and \textbf{willingness to list}: two 1 to 5 ratings (``How fair did the requirement to list an item before borrowing feel?''; ``How likely would you be to list an item for another student to borrow in the future?''). We report ratings of 4 or 5 as ``fair'' or ``would list''.
+  \item \textbf{Open responses}: seven written questions on comprehension, fairness, encouragement, information needed before lending, hesitation, confusing parts, and (chain ON only) what the Forward view meant (Appendix~\ref{app:questions}).
+  \item \textbf{Observations}: free-form facilitator notes on navigation, hesitation, misunderstandings and assistance.
+\end{itemize}
+
+\subsection{Analysis}
+Quantitative data are summarised with counts and denominators, means with standard deviations, and medians with ranges. With five participants per chain condition we report group means descriptively and run no significance tests. For qualitative data, all open responses and observation notes were read in full, coded inductively, and the codes grouped into categories in the spirit of thematic analysis~\cite{braun2006thematic}. A response could receive several codes. Counts in Section~5 are the number of participants (or sessions) with at least one instance of a code. Blank or placeholder answers (``.'') were treated as missing, not as negative or positive.
+
+\subsection{Changes from the P2 plan}
+\textbf{Revisions made before testing.} After instructor feedback on P2 we narrowed eligibility to students only, anchored the screener to the current or previous term, rewrote the chain-impact and adoption questions to be open-ended and negatively framed to reduce agreement bias, and defined an error operationally (a system error, or a wrong path the participant verbalises as a mismatch, excluding deliberate exploration). A dry run of the P2 tasks also exposed three prototype problems, which we fixed before the first session so every participant used the same build: (1) the only luggage scale belonged to a demo account that could not reply, so a solo participant could not finish T1; we added a sample-owned ``Compact luggage scale'' that is approved automatically; (2) resetting the data could leave sample members switched off; reset now switches them back on; (3) after a participant declined an incoming request, no new request arrived, which stalled T3; a different sample member now sends a fresh request.
+
+\textbf{Deviations during testing.} We report five deviations honestly, with their effect on the conclusions.
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Time on task and error counts were not recorded.} The P2 plan specified a stopwatch and a structured data sheet. In practice facilitators kept free-form notes, so we cannot report time on task or error counts, and we do not claim the time targets were met.
+  \item \textbf{Observation notes exist for six of ten sessions.} Task-level completion can therefore only be reported for T1 in those six sessions (here called S1 to S6). The notes were written by session, not by participant ID, so we do not link S1 to S6 to P01 to P10.
+  \item \textbf{The exit interview became a written form.} Instead of a spoken interview, participants typed answers on the same online form as the SUS. This made the questions identical across sessions and facilitators, but produced shorter answers; two participants (P01, P03) gave very brief or empty responses.
+  \item \textbf{Question wording changed.} The form used seven open questions (Appendix~\ref{app:questions}) that cover the planned topics (comprehension, fairness, chain impact, trust, adoption), plus two rating questions that the plan did not include.
+  \item \textbf{Sessions were spread over three weeks} (November 18 to December 2) rather than a few days, which risks small differences in setup and in how scenarios were read.
+\end{enumerate}
+
+%% ------------------------------------------------------------------
+\section{Results}
+We first report what was observed and measured; interpretation follows in Section~6.
+
+\subsection{Task performance}
+Table~\ref{tab:t1} shows T1 outcomes for the six observed sessions. All six eventually listed an item and found an item to borrow; none abandoned the task. Three of six (50\%) completed T1 independently and three of six needed facilitator input: one was told they had to list an item first (S1), one was reminded of the scenario after drifting into lending features (S2), and one was told to go back to the home screen (S5).
+
+\begin{table}[h]
+  \caption{Task 1 outcome in the six observed sessions.}
+  \label{tab:t1}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lX l@{}}
+    \toprule
+    Session & What happened & Outcome \\
+    \midrule
+    S1 & Skipped the welcome steps; searched with different wording; facilitator said an item must be listed first; could not find Back & Assisted \\
+    S2 & Read the welcome steps and listed first; went to lending instead of the scenario; reminded of scenario; Back hard to find & Assisted \\
+    S3 & Searched first; explored other features; came back and found the rule; borrowed & Independent \\
+    S4 & Opened a different item; wording mismatch; tried more days than allowed and a fourth request (blocked by the 3-borrow cap) & Independent \\
+    S5 & Skimmed the instructions; browsed without searching; worked out the rule; told to go back to home & Assisted \\
+    S6 & Searched directly; straightforward & Independent \\
+    \midrule
+    \multicolumn{2}{@{}l}{Total} & 3/6 indep., 3/6 assisted, 0/6 failed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+For T2 and T3 the notes record no assistance and no abandonment, and all ten participants went on to complete the post-test form. Because completion of T2 and T3 was not explicitly recorded, we treat it as \emph{missing data} rather than claiming success. Two T2/T3 observations came from the written responses instead: P05 found the return check ``exactly the same'' as the pick-up check and ``redundant'', and P10 said they ``had to keep going to the home screen to check for updates''.
+
+\subsection{Usability (SUS)}
+All ten participants completed the SUS (Table~\ref{tab:quant}). The mean score was 91.5 (SD 8.6; median 95; range 75 to 100). All ten scored above the commonly used average of 68~\cite{sauro2011sus}, and seven of ten scored 90 or more. The lowest score (P01, 75) comes from a response pattern that is internally inconsistent: P01 strongly agreed that the system was easy to use (item 3) and that they felt confident (item 9), but also strongly agreed that it was ``very cumbersome'' (item 8) and strongly disagreed that it was well integrated (item 5). This may reflect misreading of the alternating positive and negative items. We kept the score as recorded; without P01 the mean would be 93.3.
+
+\begin{table}[h]
+  \caption{Quantitative results (n = 10). Ratings are 1 to 5.}
+  \label{tab:quant}
+  \small
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Measure & Mean (SD) & Median (range) & Rated 4--5 \\
+    \midrule
+    SUS (0--100) & 91.5 (8.6) & 95 (75--100) & 10/10 $>$ 68 \\
+    Rule felt fair & 4.1 (0.9) & 4 (3--5) & 7/10 \\
+    Would list an item & 4.3 (0.9) & 4.5 (2--5) & 9/10 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Fairness of the list-first rule}
+Seven of ten rated the rule 4 or 5 for fairness and three (P02, P05, P06) rated it 3. No one rated it below 3. Supporters gave the reason the rule was designed for: P07 said that without it ``people would just keep borrowing and there wouldn't be enough items''; P08 liked that it ``does not let free users just keep on borrowing''; P04 felt it ``proves the legitimacy of a user''. Critics gave two different reasons. P06 said ``you might not always have anything to lend but may need something'' and found listing first ``unnecessary'' because the lender is not the person you borrow from. P02 found it ``kind of weird that you only get something after you give''.
+
+\subsection{Comprehension of the model}
+Six of ten described the list-first, borrow-from-anyone model correctly in their own words (P04, P05, P06, P08, P09, P10); for example, P04 wrote ``you help someone out \ldots\ someone helps you out in the same way, chain keeps going''. Two described only the obligation to return the item in good condition (P02, P07), and two gave no usable answer (P01, P03). No participant said they owed the specific lender, although P06 said a direct exchange would feel more responsible.
+
+\subsection{Recurring themes from open responses}
+Table~\ref{tab:themes} lists the categories that appeared in at least two participants' responses.
+
+\begin{table}[h]
+  \caption{Coded themes from the written responses (n = 10).}
+  \label{tab:themes}
+  \small
+  \begin{tabularx}{\linewidth}{@{}X l l@{}}
+    \toprule
+    Theme & Count & Participants \\
+    \midrule
+    Want borrower history or ratings before lending & 6/10 & P02, P04, P06, P08, P09, P10 \\
+    Fear of damage, theft or non-return & 5/10 & P02, P04, P05, P06, P08 \\
+    Rule can be gamed (list cheap, borrow expensive) & 3/10 & P05, P08, P09 \\
+    Want enforcement for late or missing returns & 2/10 & P07, P10 \\
+    Nothing difficult or confusing & 6/10 & P01, P02, P03, P04, P07, P09 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The gaming concern was stated most directly by P05: ``I'd probably cheat the system by listing something of lesser value and borrow something of higher value. For example, list a pencil and borrow a cordless drill.'' P05 also gave the lowest willingness-to-list rating (2) because ``listing and trusting others might be a difficult task''. P08, who rated the rule fair, still named it as a hesitation: ``What if someone lists a very cheap item to borrow something expensive.'' Damage and theft were expressed as ``what if someone breaks my item. There is no safeguard or compensation'' (P08). P10 suggested a way to request extra days and a review of borrowers who break the rules; P04 suggested badges such as ``local hero''.
+
+\textbf{Conflicting feedback.} Participants disagreed about how much to know about a borrower. P01 wanted ``contact details and house address'', while P09 said ``not much information is needed \ldots\ privacy is another concern''. Most participants (6 of 10) asked for \emph{behavioural} information (history, ratings) rather than personal details.
+
+\subsection{Observed usability issues}
+Coding the six observation notes gave four recurring issues (Table~\ref{tab:obs}).
+
+\begin{table}[h]
+  \caption{Recurring issues in the six observed sessions.}
+  \label{tab:obs}
+  \small
+  \begin{tabularx}{\linewidth}{@{}X l l@{}}
+    \toprule
+    Issue & Sessions & Count \\
+    \midrule
+    Did not see or find the Back control & S1, S2, S5 & 3/6 \\
+    Met the list-first rule late (after trying to borrow, or only with help) & S1, S3, S5 & 3/6 \\
+    Left the scenario to explore other features & S2, S3, S4 & 3/6 \\
+    Search or item wording did not match their words & S1, S4 & 2/6 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Single observations included: ``show password'' was missing or did not work on sign-in (S2); no pictures on items (S5); and testing limits by requesting more days than allowed and a fourth item, both correctly blocked (S4).
+
+\subsection{Forward view (chain ON vs.\ OFF)}
+Four of five chain ON participants described the Forward view correctly as help passed onward (P02, P04, P08, P10); P06 read it as ``a summary of what you did''. Three said it motivated them: P08 described ``a sense of achievement that me helping someone went to someone else'', and P04 said it ``gave me a reason to continue using it''. Descriptively, chain ON participants had a higher mean SUS (94.5 vs.\ 88.5) and willingness to list (4.4 vs.\ 4.2), but a lower fairness rating (3.8 vs.\ 4.4) than chain OFF participants. With five people per group and overlapping ranges, these differences are not evidence of an effect.
+
+%% ------------------------------------------------------------------
+\section{Discussion}
+
+\subsection{What the findings mean}
+\textbf{EQ1 (task success and usability).} The core loop is usable: SUS scores were high and no observed participant abandoned a task. The problems were concentrated at the \emph{start} of the journey. Half of the observed participants needed help in T1, and every assist matches a recurring observed issue: S1 met the rule late, S2 drifted from the scenario, and S5 could not find the way back. So T1's lower independent completion was associated with rule discovery and navigation, not with the borrowing steps themselves. The high SUS, collected after help was given, should be read alongside this.
+
+\textbf{EQ2 (comprehension).} Most participants grasped that you contribute to the pool rather than repay a person, which supports the P1 model. However, P06's comment shows the indirect reciprocity can feel arbitrary unless the reason is explained.
+
+\textbf{EQ3 (fairness).} The rule is largely accepted, and its supporters gave the same reasoning as our design (it stops the pool running dry). But fairness and trust are linked: the main objection is not ``listing is a burden'' but ``listing does not prove I am a trustworthy borrower'', which is the value-mismatch risk we predicted in P1. This matches Gray et al.'s point that generosity chains need support from the system~\cite{gray2014payingforward}.
+
+\textbf{EQ4 (Forward view).} Participants who saw the chain understood and liked it, which supports making contribution visible (need N5). We cannot say whether it changes behaviour.
+
+\textbf{Requirements supported}: N1 (find quickly) mostly, with a search-wording gap; N2 (understand what is expected) partly, because the rule was found late; N3 (trust) \emph{not} sufficiently, which was the strongest theme; N4 (privacy) supported, with one conflicting voice; N5 (sharing feels worthwhile) supported by chain ON comments.
+
+\subsection{Changes already implemented}
+After testing we made seven changes, each tied to evidence (Table~\ref{tab:changes}). They pass all automated tests but have \textbf{not yet been tested with users}.
+
+\begin{table*}[t]
+  \caption{Changes implemented after testing, with the evidence behind each. None has been re-tested with participants yet.}
+  \label{tab:changes}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X X@{}}
+    \toprule
+     & Change & Evidence \\
+    \midrule
+    1 & Owner's request card shows what the borrower currently shares and how many other items they are borrowing (Fig.~\ref{fig:owner}) & Gaming concern (3/10); want borrower history (6/10) \\
+    2 & Returning an unchanged item is one tap: ``Same as at pick-up'' (Fig.~\ref{fig:return}) & P05: return questions ``exactly the same \ldots\ redundant'' \\
+    3 & A rule banner at the top of Browse: ``To borrow, first list one item of your own'' (Fig.~\ref{fig:browse}) & Rule met late (3/6 sessions); assist in S1 \\
+    4 & Item page explains \emph{why}: the pool ``doesn't run dry when people only borrow'' and owners see what you share (Fig.~\ref{fig:rule}) & P06 found the rule unnecessary; P02 found it ``weird'' \\
+    5 & Back control redesigned as an outlined, labelled button & Back not found (3/6 sessions); assist in S5 \\
+    6 & Search matches words in any order and ignores plurals (``scale luggage'' finds ``luggage scale'') & Wording mismatch (2/6 sessions) \\
+    7 & ``Show password'' on the sign-in screen & S2 \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+We also added real photographs to sample items (S5 noted there were no pictures) and refreshed the colour palette; we do not count these as findings-driven fixes.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/owner}
+  \caption{What an owner sees before approving (after testing). New lines: what the borrower shares, and whether they are borrowing anything else.}
+  \Description{Request screen for Bike pump showing About Aisha with Shares, Also borrowing 1 other item right now, borrowing history, a note, and Decline and Approve buttons.}
+  \label{fig:owner}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.62\linewidth]{figures/return}
+  \caption{Return check (after testing). ``Same as at pick-up'' replaces the repeated questions when nothing changed.}
+  \Description{Return item sheet with a Same as at pick-up button above the condition options, note field and photo button.}
+  \label{fig:return}
+\end{figure}
+
+\subsection{Prioritised future improvements}
+We rank proposed changes by how many participants raised the issue and how strongly it blocks adoption:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Borrower reputation} (ratings after each return, visible return history). Evidence: 6/10 asked for it; it directly addresses damage fear (5/10) and gaming (3/10).
+  \item \textbf{Required condition photos for higher-value categories}, giving both sides evidence at hand-over. Evidence: damage fear 5/10; P07 asked for pictures of condition.
+  \item \textbf{Value-aware borrowing}, for example an owner-set ``requires a listing of similar value'' option or category limits. Evidence: gaming 3/10; P1 open issue.
+  \item \textbf{Extension requests and overdue handling} (ask the owner for more days; reminders). Evidence: P07, P10.
+  \item \textbf{Clearer live updates} so users do not return to the home screen to check status. Evidence: P10, P08 (``navigation needs work'').
+\end{enumerate}
+We do \emph{not} propose sharing contact details or addresses (P01), because it conflicts with the privacy requirement and with P09's view.
+
+%% ------------------------------------------------------------------
+\section{Limitations and Reflection}
+
+\textbf{Sample.} Ten students from one campus, recruited by convenience; some may have been acquaintances of team members. They may be more tech-comfortable and more polite toward the team than typical students, which can inflate SUS and fairness ratings. We excluded staff, and we did not record program, year or device, so we cannot judge variety. Ten participants are enough to surface common usability problems~\cite{nielsen1993model} but not to estimate rates precisely or compare groups.
+
+\textbf{Missing task data.} Without time on task and error counts, and with notes for only six sessions, our task-performance evidence is thinner than planned. We can say \emph{where} people struggled, but not how long tasks took or how often T2 and T3 succeeded independently.
+
+\textbf{Task realism.} Sample members replied within seconds and items were fictional, so participants never waited, met a stranger, or risked their own belongings. Trust concerns, already the strongest theme, are likely to be stronger in real use. Several participants drifted from the scenarios, which suggests the scenarios were less motivating than a real need.
+
+\textbf{Facilitator influence and bias.} Three of six observed T1 sessions involved facilitator help, and assists were not always worded the same way. Asking about fairness right after an easy session, from the people who built the app, may have encouraged agreement. The survey wording ``How fair \ldots'' is positively framed.
+
+\textbf{Instrument issues.} One SUS response (P01) appears inconsistent, and two participants left open questions effectively blank.
+
+\textbf{What these limits mean for our claims.} We can claim the prototype is learnable and that students broadly understand and accept the list-first rule. We cannot claim that the rule works in a live community, that the Forward view increases sharing, or that our seven changes fixed the problems, since they have not been re-tested.
+
+\textbf{What we would do differently.} (1) Use one facilitator per session with a dedicated note-taker filling the structured data sheet, so time, errors and assists are recorded for every task. (2) Pilot the whole protocol with two people first; this would have caught the missing timing data and the late rule discovery before the main study. (3) Phrase the fairness question neutrally (``How did the requirement feel?'') and keep a short spoken follow-up for richer answers. (4) Record device and background per participant. (5) Introduce trust features earlier, because trust was predicted in P1 and confirmed here.
+
+%% ------------------------------------------------------------------
+\section{Future Work}
+\textbf{First}, a quick re-test of the seven implemented changes with five new students using the same three tasks, recording task completion, time and assists for every task. Success would mean no assists for rule discovery or Back navigation in T1, and the return check taking less time than before.
+\textbf{Second}, design and test borrower reputation and required condition photos. We would compare lender confidence (``How comfortable would you be lending to this person?'') with and without the new trust information, using realistic borrower profiles.
+\textbf{Third}, a two-week live pilot on the Brampton campus with real items and no simulated members. This would measure what the lab study could not: how many people list, how long requests take to be answered, return rates, and whether people who see the Forward view keep sharing. Only a pilot can test the core pay-it-forward claim.
+
+%% ------------------------------------------------------------------
+\section{Conclusion}
+We built \emph{Borrow It Forward}, a working campus web app where students borrow rarely used items under a list-first, pay-it-forward rule, with condition checks and a view of how their sharing travels. Testing with ten students showed the app is easy to use (mean SUS 91.5) and that most students understand the model and find the rule fair (7 of 10) and would list an item (9 of 10). It also showed that the hardest part of the design is not usability but trust: students worry the rule can be gamed and that their things could be damaged, and they want to know who they are lending to. The main lesson for the next iteration is that a pay-it-forward rule earns participation only when lenders can see that borrowers are trustworthy, so trust features should come before new functionality.
+
+\begin{acks}
+We thank the ten students who took part, and our instructor, Somang Nam, for feedback on P1 and P2.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+%% ------------------------------------------------------------------
+\appendix
+\onecolumn
+
+\section{Prototype Access}
+\label{app:access}
+\begin{itemize}[leftmargin=*]
+  \item Source code: \url{https://github.com/rachitranabhat/Borrow_it_Forward}
+  \item Requirements: Node.js 22.13 or newer (LTS recommended).
+  \item Run: \texttt{git clone} the repository, then \texttt{npm install} and \texttt{npm run demo}. Open \url{http://localhost:3000}. Phones on the same Wi-Fi can open the address (or scan the QR code) printed in the terminal.
+  \item Demo accounts: \texttt{priya@algomau.ca} and \texttt{sam@algomau.ca}, password \texttt{borrow-demo-2026}. Or create a new account with any made-up \texttt{@algomau.ca} email.
+  \item Facilitator panel: \url{http://localhost:3000/facilitator} with the PIN printed in the terminal; ``Reset to sample data'' restores the tested state.
+  \item The tested build is the repository state before the post-test changes; the current build includes the seven changes in Table~\ref{tab:changes}.
+\end{itemize}
+
+\section{Blank Consent Form}
+\label{app:consent}
+\textbf{Project title:} Borrow It Forward: Usability Evaluation (COSC 2596). \textbf{Research team:} Group 09 (Ankit Kharel, Rachit Ranabhat, Raish Mulmi, Tarang Rana, Vidhi Vidhi), Algoma University.
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Purpose:} You are invited to test an interactive web prototype designed for campus item sharing. Your feedback will help us evaluate usability and understand how people perceive a pay-it-forward borrowing rule.
+  \item \textbf{Procedure:} The session takes about 20 to 30 minutes. You will create a sample account, complete three short tasks while thinking aloud, and answer a brief usability questionnaire.
+  \item \textbf{No real exchanges:} All items and community members in the prototype are fictional sample data. No real items, money or personal contact details are exchanged.
+  \item \textbf{Privacy and confidentiality:} Do not enter your real password or sensitive personal information. Your session notes and responses will be stored under a participant ID (e.g., P01) and used only for COSC 2596 coursework.
+  \item \textbf{Voluntary participation:} Participation is voluntary. You may pause, skip any question, or stop at any time without penalty.
+\end{itemize}
+\textbf{Recording permission (check one):} [\enspace] I consent to screen and audio recording for note-taking accuracy. \quad [\enspace] I prefer written observation notes only.
+
+\medskip
+Participant name: \rule{4.5cm}{0.4pt} \quad Signature: \rule{4cm}{0.4pt} \quad Date: \rule{2.5cm}{0.4pt}
+
+\section{Screening and Background Questions}
+\textbf{Screener (all must be yes):} (1) Are you a current Algoma University Brampton student aged 18 or older? (2) In this term or the previous one, have you needed an item for short-term use, or owned an item you rarely use and could lend? (3) Are you comfortable using a website on a phone or laptop in English? (4) Have you \emph{not} helped build or pilot-test Borrow It Forward?
+
+\noindent\textbf{Background:} Q1. What is your program and year? Q2. In the past four months, have you bought an item you needed only once or twice? If yes, what was it? Q3. How comfortable are you using web apps on your phone or laptop (1 = not very, 5 = very)?
+
+\section{Facilitator Script, Tasks and Success Criteria}
+\label{app:script}
+\textbf{Before each session:} start the server; open \texttt{/facilitator}, enter the PIN, click \emph{Reset to sample data}; confirm sample members reply automatically and the chain view is set to \emph{Alternate}; open \texttt{/welcome} on the test device.
+
+\textbf{Welcome script:} ``Thank you for helping us test Borrow It Forward. This is a class prototype for sharing rarely used items on campus. We are testing the website, not you; if something is confusing, that is valuable feedback for our design. There are no real items or payments, and everything you see is sample data. Please use a made-up @algomau.ca email when creating an account. As you go through the tasks, please think aloud and tell me what you're looking at, what you expect to happen, and anything that feels confusing. Before we start, please review and sign this consent form.''
+
+\textbf{Facilitator rules:} do not point to buttons, name labels or explain the rule; if the participant is stuck, wait 10 to 15 seconds, then ask only ``What would you try next if I weren't here?''; intervene only if they give up, and record it as an assist.
+
+\textbf{Task 1, find and request an item.} ``You're packing for a trip tomorrow and want to weigh your suitcase so you don't get charged at the airport, but you don't own a luggage scale. Using this site, create a sample account and try to borrow one for today.'' \emph{Success:} (1) creates a sample account; (2) locates a suitable item and recognises they must list an item first; (3) lists one item and submits a borrow request. Target $\le$ 4 minutes.
+
+\textbf{Task 2, pick up and return.} ``Imagine the owner approved your request and you've met on campus to pick up the item, used it, and returned it. Update the app to reflect picking up the item and returning it.'' \emph{Success:} (1) confirms pick-up with a condition rating; (2) marks the item as returned with a condition rating; (3) reaches the completed state. Target $\le$ 2.5 minutes.
+
+\textbf{Task 3, respond to a request and check your impact.} ``Someone else on campus has now asked to borrow the item you listed earlier. Review their request, decide how to respond, finish the handback process, and then check how your sharing fits into the community.'' \emph{Success:} (1) opens the incoming request and approves it; (2) confirms ``I have it back''; (3) opens Forward (chain ON) or Profile (chain OFF). Target $\le$ 3 minutes.
+
+\section{Post-Test Questionnaire}
+\label{app:questions}
+\textbf{System Usability Scale}~\cite{brooke1996sus} (1 = strongly disagree, 5 = strongly agree): (1) I think that I would like to use this system frequently. (2) I found the system unnecessarily complex. (3) I thought the system was easy to use. (4) I think that I would need the support of a technical person to be able to use this system. (5) I found the various functions in this system were well integrated. (6) I thought there was too much inconsistency in this system. (7) I would imagine that most people would learn to use this system very quickly. (8) I found the system very cumbersome to use. (9) I felt very confident using the system. (10) I needed to learn a lot of things before I could get going with this system.
+
+\textbf{Ratings (1 to 5):} How fair did the requirement to list an item before borrowing feel? How likely would you be to list an item for another student to borrow in the future?
+
+\textbf{Open questions:} (a) In your own words, how does Borrow It Forward work? What is expected after borrowing? (b) What are your thoughts about having to list an item first? What seems fair or unfair about it? (c) What, if anything, encouraged or discouraged you from sharing with another student? (d) What information would you want before lending an item to someone? (e) What might make you hesitate to use the app in real life? (f) Which parts, if any, were difficult or confusing? (g) Only if you saw a Forward section: what did you understand from it?
+
+\section{Anonymized Participant-Level Results}
+\begin{table}[h]
+  \caption{Per-participant results. SUS item responses are listed in order 1--10. Fair and List are 1--5 ratings.}
+  \small
+  \begin{tabular}{@{}llcccl@{}}
+    \toprule
+    ID & Chain & SUS items 1--10 & SUS & Fair & List \\
+    \midrule
+    P01 & OFF & 5 1 5 3 1 1 5 5 5 1 & 75.0 & 5 & 4 \\
+    P02 & ON  & 5 1 5 1 5 3 5 1 5 1 & 95.0 & 3 & 5 \\
+    P03 & OFF & 4 1 5 1 4 1 5 1 5 1 & 95.0 & 5 & 5 \\
+    P04 & ON  & 5 1 5 1 5 1 5 1 5 1 & 100.0 & 5 & 5 \\
+    P05 & OFF & 5 2 4 2 4 2 4 2 4 1 & 80.0 & 3 & 2 \\
+    P06 & ON  & 4 2 4 1 4 1 4 1 4 1 & 85.0 & 3 & 4 \\
+    P07 & OFF & 5 1 5 1 4 2 5 1 5 1 & 95.0 & 4 & 5 \\
+    P08 & ON  & 4 1 5 2 4 1 5 1 5 1 & 92.5 & 4 & 4 \\
+    P09 & OFF & 5 1 5 1 4 1 5 1 5 1 & 97.5 & 5 & 5 \\
+    P10 & ON  & 5 1 5 1 5 1 5 1 5 1 & 100.0 & 4 & 4 \\
+    \midrule
+    \multicolumn{3}{@{}l}{Chain ON mean (n = 5)} & 94.5 & 3.8 & 4.4 \\
+    \multicolumn{3}{@{}l}{Chain OFF mean (n = 5)} & 88.5 & 4.4 & 4.2 \\
+    \multicolumn{3}{@{}l}{All (n = 10)} & 91.5 & 4.1 & 4.3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Qualitative Coding Summary}
+\begin{table}[h]
+  \caption{Codebook with categories, definitions and counts. W = written responses (n = 10); O = observation notes (n = 6 sessions).}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l X l l@{}}
+    \toprule
+    Category & Code & Definition & Source & Count \\
+    \midrule
+    Trust & History/ratings wanted & Asks for borrower history, ratings, flags or badges before lending & W & 6/10 \\
+    Trust & Damage/theft fear & Mentions item being damaged, stolen or not returned & W & 5/10 \\
+    Trust & Enforcement wanted & Asks for consequences for late or missing returns & W & 2/10 \\
+    Fairness & Rule supports pool & Says the rule stops people only borrowing or keeps items available & W & 5/10 (P04, P07, P08, P09, P10) \\
+    Fairness & Rule can be gamed & Cheap listing used to borrow expensive item & W & 3/10 \\
+    Fairness & Rule is a barrier & May have nothing to list, or link to lender unclear & W & 2/10 (P02, P06) \\
+    Model & Correct model & Describes list first, borrow from anyone, return the item & W & 6/10 \\
+    Model & Return-only & Describes only returning the item in good condition & W & 2/10 \\
+    Chain & Understood chain & Describes help passed onward (chain ON only) & W & 4/5 \\
+    Chain & Motivating & Says the chain encourages them to keep sharing & W & 3/5 \\
+    Navigation & Back not found & Could not see or use the Back control & O & 3/6 \\
+    Navigation & Status updates & Had to return to home to see changes & W & 1/10 \\
+    Rule discovery & Rule met late & Found the rule after trying to borrow or with help & O & 3/6 \\
+    Scenario & Left scenario & Explored unrelated features during a task & O & 3/6 \\
+    Search & Wording mismatch & Search or item words did not match theirs & O & 2/6 \\
+    Flow & Repeated check & Return check repeated pick-up questions & W & 1/10 \\
+    Privacy & Wants contact details & Asks for contact details or address & W & 1/10 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\end{document}
