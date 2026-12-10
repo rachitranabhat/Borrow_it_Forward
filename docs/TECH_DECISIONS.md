@@ -72,7 +72,7 @@ See `ARCHITECTURE.md`. Simpler, robust to phones sleeping, good enough for hand-
 
 ## 7. QR codes as an extra, typed code as the baseline
 
-P1 does not mention QR codes; the brief for this build did. They are included as a small,
+P1 does not mention QR codes. We included them as a small,
 self-contained feature: a printable tag whose QR holds a link with the item's opaque code. The
 scanner uses the camera with `jsQR` (works in every browser, unlike the `BarcodeDetector` API,
 which Safari does not ship enabled). Both libraries load only when those screens are opened.

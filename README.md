@@ -90,7 +90,7 @@ data/       Created at run time: database and uploaded photos (not committed)
 
 | File | Contents |
 | --- | --- |
-| `docs/FINAL_HANDOFF.md` | What was built, what was verified, what is left. Start here. |
+| `docs/PROJECT_STATUS.md` | What was built, what was verified, what is left. Start here. |
 | `docs/DEMO_GUIDE.md` | Demo and test-session script. |
 | `docs/HCI_DESIGN_RATIONALE.md` | Design decisions tied to the course lectures. |
 | `docs/DESIGN_SYSTEM.md`, `docs/USER_FLOWS.md` | Visual system; task flows and the loan state machine. |
@@ -104,4 +104,4 @@ data/       Created at run time: database and uploaded photos (not committed)
 This is a course prototype, not a service ready for real use. The main gaps: email addresses are
 not verified, there is no password reset, camera scanning has not been tried on a real phone, no
 real screen reader or real participants have used it yet, and it is not deployed anywhere. The full
-list is in `docs/FINAL_HANDOFF.md`.
+list is in `docs/PROJECT_STATUS.md`.

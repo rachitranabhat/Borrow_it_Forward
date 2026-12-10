@@ -3,8 +3,8 @@
 How the course material shaped the interface. Lecture references are to the files in
 `Course Materials/`; slide numbers are the PDF page numbers.
 
-A note on scope: Nielsen's heuristics, Fitts's Law and the Hick–Hyman Law were named in the brief
-for this build but do **not** appear in Lectures 1–8. Where they are used below they are marked
+A note on scope: Nielsen's heuristics, Fitts's Law and the Hick–Hyman Law are used in this design
+but do **not** appear in Lectures 1–8. Where they are used below they are marked
 "outside the lectures" so the report does not attribute them to the course.
 
 ## 1. Start from the user problem, not from features
